@@ -1487,10 +1487,38 @@ body {
 
 /* JOGO DA VELHA */
 
+.velha-escolha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: #542431;
+}
+
+.velha-time-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #bd9653;
+    background: rgba(255, 255, 255, 0.7);
+    color: #743044;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.velha-time-btn.ativo {
+    background: #743044;
+    color: #f1e4c8;
+}
+
 .velha-placar {
     width: 100%;
     display: flex;
     justify-content: space-around;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
     padding: 10px;
@@ -1501,8 +1529,26 @@ body {
     font-size: 14px;
 }
 
+.velha-placar span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.velha-placar em {
+    font-style: normal;
+}
+
+.placar-mini {
+    width: 28px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #bd9653;
+}
+
 .velha-tabuleiro {
-    width: min(100%, 300px);
+    width: min(100%, 320px);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -1510,12 +1556,14 @@ body {
 
 .velha-casa {
     aspect-ratio: 1 / 1;
-    background: rgba(255, 255, 255, 0.75);
+    padding: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.78);
     border: 2px solid #bd9653;
     border-radius: 12px;
-    font-size: 38px;
-    font-weight: bold;
-    color: #743044;
     cursor: pointer;
     transition: transform 0.12s, background 0.15s;
 }
@@ -1525,13 +1573,28 @@ body {
     transform: scale(1.03);
 }
 
-.velha-casa.o {
-    color: #2f5d62;
+.velha-casa.time-meninas {
+    border-color: #c9475d;
+    background: #fff0f4;
+}
+
+.velha-casa.time-meninos {
+    border-color: #2f5d62;
+    background: #eef6f8;
+}
+
+.velha-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
 }
 
 .velha-casa.vencedora {
     background: #f4df91;
     border-color: #743044;
+    box-shadow: 0 0 0 2px #743044;
 }
 
 @media (max-width: 600px) {

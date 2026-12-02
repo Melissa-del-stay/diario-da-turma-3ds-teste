@@ -1646,28 +1646,51 @@ document.addEventListener("DOMContentLoaded", async () => {
         let placarVoce = 0;
         let placarBot = 0;
         let placarEmpates = 0;
+        let timeJogador = "meninas";
         const combinacoes = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
             [0, 3, 6], [1, 4, 7], [2, 5, 8],
             [0, 4, 8], [2, 4, 6]
         ];
 
+        const infoTime = {
+            meninas: { nome: "As Meninas", img: "./jogos/velha/meninas.png" },
+            meninos: { nome: "Os Meninos", img: "./jogos/velha/meninos.png" }
+        };
+
+        function timeBot() {
+            return timeJogador === "meninas" ? "meninos" : "meninas";
+        }
+
+        function renderCasa(casa, simbolo) {
+            const equipe = simbolo === "X" ? timeJogador : timeBot();
+            const dados = infoTime[equipe];
+            casa.innerHTML = `<img src="${dados.img}" alt="${dados.nome}" class="velha-avatar">`;
+            casa.classList.add(simbolo === "X" ? "x" : "o", `time-${equipe}`);
+        }
+
         conteudoJogo.innerHTML = `
             <div class="velha-jogo">
                 <header class="cabecalho-velha">
                     <div>
                         <span class="etiqueta">DESAFIO 3DS</span>
-                        <h2># Jogo da Velha</h2>
+                        <h2>Meninas × Meninos</h2>
                     </div>
                     <div class="moedas-jogo">
                         🪙 Moedas: <strong id="saldoMoedas">${consultarMoedas()}</strong>
                     </div>
                 </header>
 
+                <div class="velha-escolha">
+                    <span>Seu time:</span>
+                    <button type="button" class="velha-time-btn ativo" data-time="meninas">As Meninas</button>
+                    <button type="button" class="velha-time-btn" data-time="meninos">Os Meninos</button>
+                </div>
+
                 <div class="velha-placar">
-                    <span>Você (X): <strong id="placarVoce">0</strong></span>
+                    <span><img src="./jogos/velha/meninas.png" alt="Meninas" class="placar-mini"> <em id="labelVoce">Você</em>: <strong id="placarVoce">0</strong></span>
                     <span>Empates: <strong id="placarEmpate">0</strong></span>
-                    <span>Bot 3DS (O): <strong id="placarBot">0</strong></span>
+                    <span><img src="./jogos/velha/meninos.png" alt="Meninos" class="placar-mini"> <em id="labelBot">Bot</em>: <strong id="placarBot">0</strong></span>
                 </div>
 
                 <div class="velha-tabuleiro" id="velhaTabuleiro">
@@ -1685,6 +1708,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         const placarVoceEl = document.getElementById("placarVoce");
         const placarBotEl = document.getElementById("placarBot");
         const placarEmpateEl = document.getElementById("placarEmpate");
+        const botoesTime = conteudoJogo.querySelectorAll(".velha-time-btn");
+
+        function reiniciarTabuleiro() {
+            tabuleiro = Array(9).fill("");
+            jogoAtivo = true;
+            casas.forEach((c) => {
+                c.innerHTML = "";
+                c.className = "velha-casa";
+            });
+            statusEl.textContent = `Sua vez (${infoTime[timeJogador].nome})! Vitória vale +3 moedas e empate +1 moeda.`;
+        }
+
+        botoesTime.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                timeJogador = btn.dataset.time;
+                botoesTime.forEach((b) => b.classList.toggle("ativo", b === btn));
+                reiniciarTabuleiro();
+            });
+        });
 
         function checarVencedor(estado) {
             for (const [a, b, c] of combinacoes) {
@@ -1700,7 +1742,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             const livres = tabuleiro.map((v, i) => (v === "" ? i : -1)).filter((i) => i !== -1);
             if (livres.length === 0) return -1;
 
-            // Tenta vencer ou bloquear com 80% de chance (para ficar divertido e vencível)
             if (Math.random() < 0.8) {
                 for (const simbolo of ["O", "X"]) {
                     for (const idx of livres) {
@@ -1723,14 +1764,14 @@ document.addEventListener("DOMContentLoaded", async () => {
                 placarVoceEl.textContent = placarVoce;
                 try {
                     await adicionarMoedas(3);
-                    statusEl.textContent = "🎉 Você venceu! +3 moedas 🪙";
+                    statusEl.textContent = `🎉 ${infoTime[timeJogador].nome} venceram! +3 moedas 🪙`;
                 } catch (error) {
-                    statusEl.textContent = `Você venceu! (${mensagemErroProgresso(error)})`;
+                    statusEl.textContent = `${infoTime[timeJogador].nome} venceram! (${mensagemErroProgresso(error)})`;
                 }
             } else if (resultado.vencedor === "O") {
                 placarBot++;
                 placarBotEl.textContent = placarBot;
-                statusEl.textContent = "🤖 O Bot 3DS venceu desta vez! Tente novamente.";
+                statusEl.textContent = `🤖 ${infoTime[timeBot()].nome} venceram desta vez! Tente novamente.`;
             } else {
                 placarEmpates++;
                 placarEmpateEl.textContent = placarEmpates;
@@ -1749,41 +1790,31 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!jogoAtivo || tabuleiro[idx] !== "") return;
 
                 tabuleiro[idx] = "X";
-                casa.textContent = "X";
-                casa.classList.add("x");
+                renderCasa(casa, "X");
 
                 let res = checarVencedor(tabuleiro);
                 if (res) { await encerrar(res); return; }
 
                 jogoAtivo = false;
-                statusEl.textContent = "Bot 3DS pensando...";
+                statusEl.textContent = `${infoTime[timeBot()].nome} pensando...`;
                 setTimeout(async () => {
                     const jogadaBot = escolherJogadaBot();
                     if (jogadaBot !== -1) {
                         tabuleiro[jogadaBot] = "O";
-                        casas[jogadaBot].textContent = "O";
-                        casas[jogadaBot].classList.add("o");
+                        renderCasa(casas[jogadaBot], "O");
                     }
                     res = checarVencedor(tabuleiro);
                     if (res) {
                         await encerrar(res);
                     } else {
                         jogoAtivo = true;
-                        statusEl.textContent = "Sua vez!";
+                        statusEl.textContent = `Sua vez (${infoTime[timeJogador].nome})!`;
                     }
                 }, 320);
             });
         });
 
-        document.getElementById("reiniciarVelha").addEventListener("click", () => {
-            tabuleiro = Array(9).fill("");
-            jogoAtivo = true;
-            casas.forEach((c) => {
-                c.textContent = "";
-                c.className = "velha-casa";
-            });
-            statusEl.textContent = "Sua vez! Vitória vale +3 moedas e empate +1 moeda.";
-        });
+        document.getElementById("reiniciarVelha").addEventListener("click", reiniciarTabuleiro);
     }
 
     // ========================================
