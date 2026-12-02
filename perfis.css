@@ -1,0 +1,490 @@
+
+/* ========================================
+   PERFIS — NOSSO DIÁRIO 3DS
+======================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ========================================
+   FUNDO PRINCIPAL
+======================================== */
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    padding: 12px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #4b202b 0%,
+        #210e13 75%
+    );
+
+    font-family: Georgia, "Times New Roman", serif;
+    overflow: hidden;
+}
+
+/* ========================================
+   ESTRUTURA PRINCIPAL
+======================================== */
+
+.livro-perfis {
+    width: min(100%, 1200px);
+    height: 100%;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+
+    min-height: 0;
+}
+
+/* ========================================
+   MENU SUPERIOR
+======================================== */
+
+.navegacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.navegacao a {
+    padding: 10px 17px;
+
+    color: #f1e4c8;
+    background: #743044;
+
+    border: 1px solid #bd9653;
+    border-radius: 4px;
+
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.navegacao a:hover {
+    background: #8b4056;
+    transform: translateY(-2px);
+}
+
+.navegacao a.ativo {
+    background: #bd9653;
+    color: #210e13;
+    font-weight: bold;
+}
+
+/* ========================================
+   LIVRO / PÁGINA
+======================================== */
+
+.conteudo {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 45px;
+    gap: 14px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #f8eed8 0%,
+        #f1e4c8 75%,
+        #e8d6b4 100%
+    );
+
+    border: 5px solid #bd9653;
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 0 2px #5b2935,
+        0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* Elementos antigos que não fazem parte da página */
+
+.cabecalho,
+footer {
+    display: none;
+}
+
+/* ========================================
+   INTRODUÇÃO
+======================================== */
+
+.introducao {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.introducao h1 {
+    color: #743044;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: normal;
+    margin-bottom: 7px;
+}
+
+.introducao p {
+    color: #806747;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   PESQUISA
+======================================== */
+
+.pesquisa {
+    width: min(100%, 450px);
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.pesquisa input {
+    width: 100%;
+    padding: 10px 14px;
+
+    color: #210e13;
+    background: rgba(255, 255, 255, 0.55);
+
+    border: 1px solid #bd9653;
+    border-radius: 4px;
+    outline: none;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.pesquisa input:focus {
+    border-color: #743044;
+    box-shadow: 0 0 0 2px rgba(116, 48, 68, 0.12);
+}
+
+.pesquisa input::placeholder {
+    color: #806747;
+}
+
+/* ========================================
+   LISTA DE PERFIS
+======================================== */
+
+.lista-perfis {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(170px, auto);
+
+    align-content: start;
+    gap: 18px;
+
+    padding: 5px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Barra de rolagem interna */
+
+.lista-perfis::-webkit-scrollbar {
+    width: 7px;
+}
+
+.lista-perfis::-webkit-scrollbar-track {
+    background: #e8d9ba;
+    border-radius: 10px;
+}
+
+.lista-perfis::-webkit-scrollbar-thumb {
+    background: #743044;
+    border-radius: 10px;
+}
+
+.lista-perfis::-webkit-scrollbar-thumb:hover {
+    background: #8b4056;
+}
+
+/* ========================================
+   CARD DE PERFIL
+======================================== */
+
+.card-perfil {
+    min-width: 0;
+    min-height: 170px;
+
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    color: #210e13;
+    background: rgba(255, 255, 255, 0.45);
+
+    border: 1px solid rgba(189, 150, 83, 0.7);
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+
+    text-align: center;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.card-perfil:hover {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: #743044;
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.14);
+}
+
+.card-perfil h3 {
+    color: #743044;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.card-perfil p {
+    color: #806747;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   FOTO DO PERFIL
+======================================== */
+
+.foto-perfil {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 3px;
+
+    color: #f1e4c8;
+    background: #743044;
+
+    border: 2px solid #bd9653;
+    border-radius: 50%;
+
+    overflow: hidden;
+}
+
+.foto-perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-perfil span {
+    color: #f1e4c8;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+/* ========================================
+   BOTÃO DO PERFIL
+======================================== */
+
+.botao-perfil {
+    display: inline-block;
+
+    margin-top: 5px;
+    padding: 9px 18px;
+
+    color: #f1e4c8;
+    background: #743044;
+
+    border: 1px solid #bd9653;
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+
+    transition: 0.2s;
+}
+
+.card-perfil:hover .botao-perfil {
+    background: #8b4056;
+}
+
+/* ========================================
+   PESQUISA SEM RESULTADOS
+======================================== */
+
+.mensagem-vazia {
+    display: none;
+
+    flex-shrink: 0;
+    color: #743044;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+.mensagem-vazia.visivel {
+    display: block;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 900px) {
+    .conteudo {
+        padding: 18px 20px;
+    }
+
+    .lista-perfis {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 8px 5px;
+    }
+
+    .livro-perfis {
+        gap: 8px;
+    }
+
+    .navegacao {
+        gap: 5px;
+    }
+
+    .navegacao a {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .conteudo {
+        padding: 12px 10px;
+        gap: 10px;
+    }
+
+    .introducao h1 {
+        font-size: 25px;
+    }
+
+    .introducao p {
+        font-size: 12px;
+    }
+
+    .lista-perfis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(155px, auto);
+        gap: 10px;
+    }
+
+    .card-perfil {
+        min-height: 155px;
+        padding: 10px;
+    }
+
+    .foto-perfil {
+        width: 55px;
+        height: 55px;
+    }
+
+    .card-perfil h3 {
+        font-size: 16px;
+    }
+
+    .card-perfil p {
+        font-size: 11px;
+    }
+
+    .botao-perfil {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .lista-perfis {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   TELAS COM POUCA ALTURA
+======================================== */
+
+@media (max-height: 700px) {
+    body {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .conteudo {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 8px;
+    }
+
+    .lista-perfis {
+        grid-auto-rows: auto;
+        gap: 12px;
+    }
+
+    .card-perfil {
+        min-height: auto;
+        padding: 12px;
+        gap: 6px;
+    }
+
+    .foto-perfil {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

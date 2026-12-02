@@ -1,0 +1,124 @@
+/* Reset básico de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Configuração do Fundo da Tela */
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Configuração da Imagem de Fundo (Estádio) */
+    background-image: url('./images (15).jpg'); /* Substitua pelo nome/caminho da sua imagem */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    overflow: hidden;
+}
+
+/* Container Laranja Semi-transparente */
+.register-container {
+    background-color: rgba(212, 131, 37, 0.85); /* Tom de laranja com transparência */
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 30px 30px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Posicionamento do Logo */
+.logo-box {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.logo {
+    max-width: 19000px;
+    height: auto;
+}
+
+/* Formulário e Inputs */
+.register-form {
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    background-color: rgba(61, 43, 23, 0.6); /* Cor escura translúcida dos campos */
+    border: none;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+/* Estilização do texto dentro dos placeholders */
+.input-group input::placeholder {
+    color: #a59381;
+}
+
+/* Botão "Criar Conta" */
+.btn-submit {
+    width: 100%;
+    background-color: #f0bd24; /* Amarelo/Dourado do botão */
+    color: #443109; /* Texto escuro interno */
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #d6a71e;
+}
+
+/* Links do Rodapé */
+.footer-links {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.text-question {
+    color: #000000; /* Texto preto "Já tem uma conta?" */
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.link-login {
+    color: #0000ff; /* Link azul "Faça login" */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-login:hover {
+    text-decoration: underline;
+}

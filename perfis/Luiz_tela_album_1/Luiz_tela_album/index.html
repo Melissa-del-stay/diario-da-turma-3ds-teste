@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luiz Fernando</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="espera">
+<audio id="musica" src="ps2som.mp4" loop preload="auto"></audio>
+
+<div id="entrar">Toque para entrar</div>
+
+<div class="musicas">
+  <button id="btnMusica" class="redondo" aria-label="Escolher música">♪</button>
+  <ul id="listaMusicas"></ul>
+</div>
+
+<a href="../../../perfis.html" style="position:fixed;top:14px;right:72px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,0.88);color:#fff;border:1px solid rgba(255,255,255,0.28);text-decoration:none;font:600 13px/1 sans-serif;backdrop-filter:blur(6px);">← Voltar aos Perfis</a>
+
+<button class="btn voltar" id="voltar" style="display:none">← Voltar</button>
+
+<section class="tela ativa" id="home">
+  <div class="quadro"><img src="logo.png" alt="Luiz Fernando"></div>
+  <div class="painel">
+    <div class="botoes">
+      <button class="btn" data-ir="evento">Evento</button>
+      <button class="btn" data-ir="jogos">Jogos Favoritos</button>
+    </div>
+  </div>
+</section>
+
+<section class="tela" id="evento">
+  <h2>Evento</h2>
+  <div class="galeria">
+    <img class="h" src="ciee.jpeg" alt="CIEE">
+    <img class="v" src="panico.jpeg" alt="Pânico">
+    <img class="v" src="callofduti.jpeg" alt="Call of Duty">
+    <img class="v" src="carro1.jpeg" alt="Carro 1">
+    <img class="v" src="carro2.jpeg" alt="Carro 2">
+    <img class="v" src="surfista.jpeg" alt="Surfista">
+    <img class="h" src="turma.jpeg" alt="Turma" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<section class="tela" id="jogos">
+  <h2>Jogos Favoritos</h2>
+  <div class="capas">
+    <div class="capa" data-jogo="soul"><img src="sul.jpeg" alt="Soul"></div>
+    <div class="capa" data-jogo="crash"><img src="chash.jpeg" alt="Crash"></div>
+    <div class="capa" data-jogo="nfs"><img src="Needeefor.jpeg" alt="Need for Speed"></div>
+  </div>
+</section>
+
+<div id="telasJogo"></div>
+<div id="zoom"><img alt=""></div>
+
+<script src="script.js"></script>
+</body>
+</html>

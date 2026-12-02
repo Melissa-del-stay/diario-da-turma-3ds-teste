@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Meu Pequeno Universo | Álbum Pessoal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #211d2c;
+    --fundo-claro: #30283b;
+    --vinho: #713d55;
+    --rosa: #c77a98;
+    --rosa-claro: #e3a8bd;
+    --texto: #f5eaf0;
+    --texto-suave: #c8b9c5;
+    --borda: rgba(227,168,189,0.25);
+    --dourado: #c5a477;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* CAPA */
+
+header {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(33,29,44,.65),
+            rgba(33,29,44,.93)
+        );
+}
+
+header::before {
+    content: "✧";
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    color: var(--dourado);
+    font-size: 45px;
+    opacity: .7;
+}
+
+header::after {
+    content: "✧";
+    position: absolute;
+    bottom: 15%;
+    right: 13%;
+    color: var(--dourado);
+    font-size: 55px;
+    opacity: .7;
+}
+
+.estrelas {
+    position: absolute;
+    color: var(--rosa-claro);
+    opacity: .55;
+    font-size: 20px;
+}
+
+.estrela1 {
+    top: 25%;
+    right: 22%;
+}
+
+.estrela2 {
+    bottom: 28%;
+    left: 18%;
+}
+
+.estrela3 {
+    top: 18%;
+    left: 30%;
+}
+
+.estrela4 {
+    bottom: 18%;
+    right: 30%;
+}
+
+.capa-conteudo {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    padding: 55px 35px;
+    border: 1px solid rgba(227,168,189,.4);
+    outline: 1px solid rgba(197,164,119,.3);
+    outline-offset: 10px;
+    background: rgba(33,29,44,.35);
+    backdrop-filter: blur(3px);
+}
+
+.capa-detalhe {
+    color: var(--dourado);
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.capa-conteudo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 9vw, 95px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--rosa-claro);
+    text-shadow: 0 4px 20px rgba(0,0,0,.25);
+}
+
+.capa-subtitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: var(--texto);
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.capa-linha {
+    width: 100px;
+    height: 1px;
+    background: var(--dourado);
+    margin: 28px auto;
+}
+
+.capa-descricao {
+    max-width: 500px;
+    margin: auto;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.capa-botao {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 28px;
+    border: 1px solid var(--rosa);
+    color: var(--rosa-claro);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: .3s;
+}
+
+.capa-botao:hover {
+    background: var(--vinho);
+    color: white;
+}
+
+/* MENU */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(33,29,44,.97);
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    padding: 18px 12px;
+}
+
+nav a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--rosa-claro);
+}
+
+/* SEÇÕES */
+
+section {
+    padding: 85px 8%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.titulo-secao {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 49px);
+    color: var(--rosa-claro);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: var(--texto-suave);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+}
+
+.linha {
+    width: 65px;
+    height: 2px;
+    background: var(--rosa);
+    margin: 20px 0 30px;
+}
+
+.enfeite {
+    color: var(--dourado);
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* SOBRE MIM */
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.texto-sobre {
+    color: var(--texto-suave);
+    line-height: 2.1;
+    font-size: 14px;
+}
+
+.detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.detalhe {
+    padding: 27px 18px;
+    background: var(--fundo-claro);
+    border: 1px solid var(--borda);
+    text-align: center;
+    transition: .3s;
+}
+
+.detalhe:hover {
+    border-color: var(--rosa);
+    transform: translateY(-4px);
+}
+
+.detalhe span {
+    display: block;
+    color: var(--rosa-claro);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.detalhe p {
+    font-size: 10px;
+    color: var(--texto-suave);
+    letter-spacing: 1px;
+}
+
+/* MÚSICAS */
+
+.musicas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.musica {
+    background: var(--fundo-claro);
+    padding: 23px;
+    border-left: 3px solid var(--rosa);
+    transition: .3s;
+}
+
+.musica:hover {
+    transform: translateY(-4px);
+    background: #3a3046;
+}
+
+.musica h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rosa-claro);
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.musica p {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+/* INTERESSES */
+
+.favoritos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+}
+
+.favorito {
+    min-height: 190px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(145deg, #493346, #292333);
+    border: 1px solid var(--borda);
+    transition: .3s;
+}
+
+.favorito:hover {
+    transform: translateY(-6px);
+    border-color: var(--rosa);
+}
+
+.favorito .icone {
+    font-size: 29px;
+    margin-bottom: auto;
+}
+
+.favorito h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--rosa-claro);
+    margin-bottom: 7px;
+}
+
+.favorito p {
+    font-size: 11px;
+    color: var(--texto-suave);
+}
+
+/* CATEGORIAS */
+
+.categoria {
+    margin-top: 75px;
+}
+
+.titulo-categoria {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--rosa-claro);
+    margin-bottom: 8px;
+}
+
+.descricao-categoria {
+    color: var(--texto-suave);
+    font-size: 12px;
+    margin-bottom: 28px;
+    line-height: 1.8;
+}
+
+.categoria-enfeite {
+    color: var(--dourado);
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* CARTÕES COM IMAGENS */
+
+.card-imagem {
+    background: var(--fundo-claro);
+    border: 1px solid var(--borda);
+    overflow: hidden;
+    transition: .35s;
+    position: relative;
+}
+
+.card-imagem:hover {
+    transform: translateY(-7px);
+    border-color: var(--rosa);
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+.card-imagem img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    background: linear-gradient(145deg, #493346, #292333);
+    transition: .4s;
+}
+
+.card-imagem:hover img {
+    transform: scale(1.035);
+}
+
+.card-imagem h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rosa-claro);
+    font-size: 18px;
+    text-align: center;
+    padding: 15px 10px 5px;
+}
+
+.card-imagem p {
+    color: var(--texto-suave);
+    font-size: 10px;
+    text-align: center;
+    padding: 0 10px 16px;
+}
+
+/* FILMES */
+
+.filmes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 22px;
+}
+
+.filme-card img {
+    height: 270px;
+}
+
+/* SÉRIES */
+
+.series-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+}
+
+.serie-card img {
+    height: 235px;
+}
+
+/* ATORES */
+
+.atores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+}
+
+.ator-card img {
+    height: 270px;
+}
+
+/* LIVROS */
+
+.livros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+}
+
+.livro-card img {
+    height: 260px;
+}
+
+/* MEMÓRIAS */
+
+.memoria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    align-items: start;
+}
+
+.memoria {
+    background: #f5eaf0;
+    color: #30283b;
+    padding: 12px 12px 20px;
+    transform: rotate(-1deg);
+    transition: .3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.memoria:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.memoria:hover {
+    transform: rotate(0deg) translateY(-7px);
+}
+
+.memoria img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #c8b9c5;
+}
+
+.memoria h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 20px;
+}
+
+.memoria p {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    display: block;
+    color: var(--rosa-claro);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* CELULAR */
+
+@media(max-width: 750px) {
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .capa-conteudo {
+        padding: 45px 20px;
+    }
+
+    .filmes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .filme-card img {
+        height: 220px;
+    }
+
+    .series-grid,
+    .atores-grid,
+    .livros-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .serie-card img {
+        height: 190px;
+    }
+
+    .ator-card img {
+        height: 220px;
+    }
+
+    .livro-card img {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="../../../../perfis.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(33,29,44,0.88);color:#f5eaf0;border:1px solid rgba(227,168,189,0.4);text-decoration:none;font:600 13px/1 sans-serif;backdrop-filter:blur(6px);">← Voltar aos Perfis</a>
+
+<!-- CAPA -->
+
+<header id="inicio">
+
+    <span class="estrelas estrela1">✧</span>
+    <span class="estrelas estrela2">✦</span>
+    <span class="estrelas estrela3">✧</span>
+    <span class="estrelas estrela4">✦</span>
+
+    <div class="capa-conteudo">
+
+        <div class="capa-detalhe">
+            ✧ UM ÁLBUM PESSOAL ✧
+        </div>
+
+        <h1>Meu pequeno universo</h1>
+
+        <p class="capa-subtitulo">
+            Um pouco de tudo que me faz ser eu.
+        </p>
+
+        <div class="capa-linha"></div>
+
+        <p class="capa-descricao">
+            Entre histórias, músicas, filmes, livros,
+            pessoas especiais e memórias, existe um universo
+            inteiro que é só meu.
+        </p>
+
+        <a href="#sobre" class="capa-botao">
+            EXPLORAR MEU UNIVERSO
+        </a>
+
+    </div>
+
+</header>
+
+<!-- MENU -->
+
+<nav>
+    <a href="../../../../perfis.html">← Perfis</a>
+    <a href="#sobre">Sobre mim</a>
+    <a href="#musicas">Músicas</a>
+    <a href="#favoritos">Interesses</a>
+    <a href="#filmes">Filmes</a>
+    <a href="#series">Séries</a>
+    <a href="#atores">Atores</a>
+    <a href="#livros">Livros</a>
+    <a href="#memorias">Memórias</a>
+</nav>
+
+<!-- SOBRE MIM -->
+
+<section id="sobre">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Sobre mim</h2>
+    <p class="subtitulo">Um pouco de quem eu sou</p>
+
+    <div class="sobre-conteudo">
+
+        <div>
+            <div class="linha"></div>
+
+            <p class="texto-sobre">
+                Eu sou uma pessoa cheia de interesses, opiniões,
+                histórias e pequenas obsessões. Gosto de descobrir
+                coisas novas, assistir a filmes e séries, ouvir
+                música e me envolver com histórias que me fazem
+                pensar por horas.
+
+                <br><br>
+
+                Este álbum é uma coleção de coisas que gosto,
+                pessoas que admiro, histórias que marcaram minha
+                vida e momentos que quero guardar.
+
+                <br><br>
+
+                Afinal, cada detalhe conta um pouquinho da nossa história.
+            </p>
+        </div>
+
+        <div class="detalhes">
+
+            <div class="detalhe">
+                <span>♡</span>
+                <p>FILMES E SÉRIES</p>
+            </div>
+
+            <div class="detalhe">
+                <span>♫</span>
+                <p>MÚSICA</p>
+            </div>
+
+            <div class="detalhe">
+                <span>✧</span>
+                <p>LIVROS</p>
+            </div>
+
+            <div class="detalhe">
+                <span>🐾</span>
+                <p>MEUS CACHORROS</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MÚSICAS -->
+
+<section id="musicas">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Minha trilha sonora</h2>
+    <p class="subtitulo">Músicas que fazem parte de mim</p>
+
+    <div class="musicas">
+
+        <div class="musica">
+            <h3>Manchild</h3>
+            <p>Sabrina Carpenter</p>
+        </div>
+
+        <div class="musica">
+            <h3>Dancing Queen</h3>
+            <p>ABBA</p>
+        </div>
+
+        <div class="musica">
+            <h3>Ultraviolence</h3>
+            <p>Lana Del Rey</p>
+        </div>
+
+        <div class="musica">
+            <h3>Born to Die</h3>
+            <p>Lana Del Rey</p>
+        </div>
+
+        <div class="musica">
+            <h3>Style</h3>
+            <p>Taylor Swift</p>
+        </div>
+
+        <div class="musica">
+            <h3>Dreams</h3>
+            <p>Fleetwood Mac</p>
+        </div>
+
+        <div class="musica">
+            <h3>I Wanna Be Yours</h3>
+            <p>Arctic Monkeys</p>
+        </div>
+
+        <div class="musica">
+            <h3>Sweater Weather</h3>
+            <p>The Neighbourhood</p>
+        </div>
+
+        <div class="musica">
+            <h3>Lay All Your Love on Me</h3>
+            <p>ABBA</p>
+        </div>
+
+        <div class="musica">
+            <h3>Please Please Please</h3>
+            <p>Sabrina Carpenter</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTERESSES -->
+
+<section id="favoritos">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Coisas que eu amo</h2>
+    <p class="subtitulo">Alguns dos meus interesses</p>
+
+    <div class="favoritos-grid">
+
+        <div class="favorito">
+            <div class="icone">🏎️</div>
+            <h3>Fórmula 1</h3>
+            <p>Corridas, pilotos e velocidade.</p>
+        </div>
+
+        <div class="favorito">
+            <div class="icone">📚</div>
+            <h3>Livros</h3>
+            <p>Histórias que prendem minha atenção.</p>
+        </div>
+
+        <div class="favorito">
+            <div class="icone">🎬</div>
+            <h3>Cinema</h3>
+            <p>Filmes, personagens e boas histórias.</p>
+        </div>
+
+        <div class="favorito">
+            <div class="icone">🐶</div>
+            <h3>Meus cachorros</h3>
+            <p>Uma das partes mais especiais da minha vida.</p>
+        </div>
+
+        <div class="favorito">
+            <div class="icone">📺</div>
+            <h3>Séries</h3>
+            <p>Universos dos quais não quero sair.</p>
+        </div>
+
+        <div class="favorito">
+            <div class="icone">⚽</div>
+            <h3>Futebol</h3>
+            <p>Corinthians, Barcelona e muito mais.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FILMES -->
+
+<section id="filmes">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Meus filmes favoritos</h2>
+    <p class="subtitulo">Histórias que merecem um lugar especial</p>
+
+    <div class="filmes-grid">
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgXOnkqVzvODni9kSKlvHnDvNRI_ukaf40dSZEYMIebQ&s=10" alt="Pôster de Jogos Vorazes">
+            <h3>Jogos Vorazes</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1_LoAaNWFasHJ7eHyKWnKm1OpS2Wo_nEcE01MTT_6YQ&s=10" alt="Pôster de Harry Potter">
+            <h3>Harry Potter</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShKbEsiGh9sXNyzfd10-Ac12dab47h3o9hSas4GXf-_A&s=10" alt="Pôster de Titanic">
+            <h3>Titanic</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQGqPUV4vRppBbaSdtPYdOjpAkr-12iTYPgdxtNKtcgw&s=10" alt="Pôster de Como Perder um Homem em 10 Dias">
+            <h3>Como Perder um Homem em 10 Dias</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5gVZIAjwOFppezrXJ6U1SLaMGianN3lcWEr6d23Sr5A&s=10" alt="Pôster de Gente Grande">
+            <h3>Gente Grande</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOKugTdbOTtXRzwBwKQo1DN9oQSxzfNnNt1Zix2nualw&s=10" alt="Pôster de As Patricinhas de Beverly Hills">
+            <h3>As Patricinhas de Beverly Hills</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPgRCK2yQhkJmNujEm8wfTMcYXGhHy2fMYOL1r1zVBPQ&s=10" alt="Pôster de Invocação do Mal">
+            <h3>Invocação do Mal</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+        <div class="card-imagem filme-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3O0-v-n-7MfnYE17NfOYK33uqnBYkmME9YM9s2401Gw&s=10" alt="Pôster de Barbie e o Castelo de Diamantes">
+            <h3>Barbie e o Castelo de Diamantes</h3>
+            <p>Meu espaço para o pôster</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SÉRIES -->
+
+<section id="series">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Minhas séries favoritas</h2>
+    <p class="subtitulo">Universos que eu adoro acompanhar</p>
+
+    <div class="series-grid">
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6zVxWH_VienJa9ANZFn5ySjZL7gNVVnBKZNuGBrr_Zg&s=10" alt="Pôster de Game of Thrones">
+            <h3>Game of Thrones</h3>
+        </div>
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcOul46ofC8Hw_OEjpNNaGOCGQ3Bd5Xy8OUAc_-wVHoA&s=10" alt="Pôster de Teen Wolf">
+            <h3>Teen Wolf</h3>
+        </div>
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSysG-8YVLryGGxEK8VJkkL658KNhZAJ0kNi29yMizvdA&s=10" alt="Pôster de Pretty Little Liars">
+            <h3>Pretty Little Liars</h3>
+        </div>
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7DIC1aEEU7mvnxZ_1QvQSIc4f46mONaWE-cWsUGPRkQ&s=10" alt="Pôster de The Vampire Diaries">
+            <h3>The Vampire Diaries</h3>
+        </div>
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVQ5AdbQQwvGkdTJMUV18KTokqquOi2UmbC0rQKh7uEg&s=10" alt="Pôster de Shadowhunters">
+            <h3>Shadowhunters</h3>
+        </div>
+
+        <div class="card-imagem serie-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR71mekhPHocDxGMKo0MXIrPsY2n9GI8BwoMFSt9061bQ&s=10" alt="Pôster de Off Campus">
+            <h3>Off Campus</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ATORES -->
+
+<section id="atores">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Atores e atrizes</h2>
+    <p class="subtitulo">Algumas pessoas que admiro</p>
+
+    <div class="atores-grid">
+
+        <div class="card-imagem ator-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6quh7Ql4iq8UZHZ2ptrju9GspU2XbAySPNAzsHSdgrA&s=10" alt="Foto de Letícia Colin">
+            <h3>Letícia Colin</h3>
+        </div>
+
+        <div class="card-imagem ator-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGQiY86w8Xma0HDpwEuJZNgnSrSLkwle0YwZkAT1LrJQ&s=10" alt="Foto de Rodrigo Santoro">
+            <h3>Rodrigo Santoro</h3>
+        </div>
+
+        <div class="card-imagem ator-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqefpEEPCxhk7xLCr3nSTJwSQeAi33mGkMf0pBRV06WQ&s=10" alt="Foto de Leonardo DiCaprio">
+            <h3>Leonardo DiCaprio</h3>
+        </div>
+
+        <div class="card-imagem ator-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFho8Vb35ldjr4k34pUQ91eFZ6_azgY9ZPRNMnIX47iQ&s=10" alt="Foto de Jennifer Lawrence">
+            <h3>Jennifer Lawrence</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIVROS -->
+
+<section id="livros">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Minha estante</h2>
+    <p class="subtitulo">Livros e histórias que fazem parte de mim</p>
+
+    <div class="livros-grid">
+
+        <div class="card-imagem livro-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBCWKKEhL-s_GJSHVMS1jfpmlvWtc9AhSS9slF5FMVDw&s=10" alt="Capa de Off-Campus">
+            <h3>Off-Campus</h3>
+            <p>Meu espaço para a capa</p>
+        </div>
+
+        <div class="card-imagem livro-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrNJATHysaKzVDxbuQxlUMcEuoIGxboWjxTAM1fbyW9g&s=10" alt="Capa de Jantar Secreto">
+            <h3>Jantar Secreto</h3>
+            <p>Meu espaço para a capa</p>
+        </div>
+
+        <div class="card-imagem livro-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSb1pfuMVFFFPcWJKycxODNGY1Rb-wdQ5PoMbsd-1dGIQ&s=10" alt="Capa de Amanhecer na Colheita">
+            <h3>Amanhecer na Colheita</h3>
+            <p>Meu espaço para a capa</p>
+        </div>
+
+        <div class="card-imagem livro-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgCTKsZwjRQneL3RpFcWz1KIArZX5kVFklxAetWl5p9g&s=10" alt="Capa de Harry Potter">
+            <h3>Harry Potter</h3>
+            <p>Meu espaço para a capa</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEMÓRIAS -->
+
+<section id="memorias">
+
+    <div class="enfeite">✧ ─────── ✧</div>
+
+    <h2 class="titulo-secao">Minhas memórias</h2>
+    <p class="subtitulo">Pequenos momentos, grandes lembranças</p>
+
+    <p class="descricao-categoria">
+        Fotografias de momentos, pessoas e companheiros especiais
+        que merecem ficar guardados.
+    </p>
+
+    <div class="memoria-grid">
+
+    <div class="memoria">
+        <img src="imagens/memoria 1.jpeg" alt="Minha memória 1">
+        <h3>Uma lembrança</h3>
+        <p>Um momento especial.</p>
+    </div>
+
+    <div class="memoria">
+        <img src="imagens/memoria 2.jpeg" alt="Minha memória 2">
+        <h3>Meus companheiros</h3>
+        <p>Um pedacinho da minha vida.</p>
+    </div>
+
+    <div class="memoria">
+        <img src="imagens/memoria 3.jpeg" alt="Minha memória 3">
+        <h3>Um dia especial</h3>
+        <p>Uma lembrança para guardar.</p>
+    </div>
+
+    <div class="memoria">
+        <img src="imagens/memoria 4.jpeg" alt="Minha memória 4">
+        <h3>Momentos</h3>
+        <p>Coisas que fazem a vida especial.</p>
+    </div>
+
+    <div class="memoria">
+        <img src="imagens/memoria 5.jpeg" alt="Minha memória 5">
+        <h3>Meu cantinho</h3>
+        <p>Um registro da minha história.</p>
+    </div>
+
+    <div class="memoria">
+        <img src="imagens/memoria 6.jpeg" alt="Minha memória 6">
+        <h3>Para sempre</h3>
+        <p>Uma memória que quero guardar.</p>
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+    <span>Feito de pequenos pedaços de mim ♡</span>
+    MEU PEQUENO UNIVERSO · 2026
+</footer>
+
+</body>
+</html>

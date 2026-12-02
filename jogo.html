@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogos | Nosso Diário 3DS</title>
+
+    <link rel="stylesheet" href="jogo.css">
+    <script type="module" src="jogo.js"></script>
+</head>
+
+<body>
+
+    <main class="livro-jogos">
+
+        <!-- MENU SUPERIOR -->
+        <nav class="postits">
+
+            <a href="Diario.html" class="postit">Início</a>
+            <a href="Historia.html" class="postit">História</a>
+            <a href="Fotos.html" class="postit">Fotos</a>
+            <a href="loja.html" class="postit">Loja</a>
+            <a href="jogo.html" class="postit ativo">Jogos</a>
+            <a href="Figurinhas.html" class="postit">Figurinhas</a>
+            <a href="perfis.html" class="postit">Perfis</a>
+
+        </nav>
+
+        <p id="mensagemProgresso" class="mensagem-progresso" role="status" aria-live="polite"></p>
+
+        <!-- LIVRO -->
+        <section class="livro">
+
+            <!-- CAPA DOS JOGOS -->
+            <section class="pagina capa-jogos">
+
+                <span class="etiqueta">NOSSO DIÁRIO 3DS</span>
+
+                <div class="ornamento">✦ ✧ ✦</div>
+
+                <h1>Hora de jogar!</h1>
+
+                <div class="moedas-jogo moedas-capa">
+                    🪙 Suas moedas: <strong id="saldoMoedasCapa">0</strong>
+                </div>
+
+                <p class="descricao">
+                    Entre lembranças, brincadeiras e histórias,
+                    também tem espaço para testar seus conhecimentos
+                    e se divertir com a nossa turma.
+                </p>
+
+                <div class="divisor">✧ ━━━━━━━━━ ✧</div>
+
+                <h2>Escolha seu jogo</h2>
+
+                <!-- CARDS -->
+                <div class="lista-jogos">
+
+                    <!-- CAÇA-PALAVRAS -->
+                    <article class="card-jogo">
+
+                        <div class="icone-jogo">⌕</div>
+
+                        <h3>Caça-palavras</h3>
+
+                        <p>
+                            Encontre palavras escondidas
+                            que fazem parte das nossas memórias.
+                        </p>
+
+                        <button id="abrirCacaPalavras">
+                            Jogar
+                        </button>
+
+                    </article>
+
+                    <!-- QUIZ -->
+                    <article class="card-jogo">
+
+                        <div class="icone-jogo">?</div>
+
+                        <h3>Quiz da turma</h3>
+
+                        <p>
+                            Teste o quanto você conhece
+                            as histórias do nosso 3DS.
+                        </p>
+
+                        <button id="abrirQuiz">
+                            Jogar
+                        </button>
+
+                    </article>
+
+                    <!-- JOGO DA MEMÓRIA -->
+                    <article class="card-jogo">
+
+                        <div class="icone-jogo">✦</div>
+
+                        <h3>Memórias 3DS</h3>
+
+                        <p>
+                            Encontre os pares de imagens e relembre
+                            momentos especiais da nossa turma.
+                        </p>
+
+                        <button id="abrirMemoria">
+                            Jogar
+                        </button>
+
+                    </article>
+
+                    <!-- CAÇA AO COELHO (TOUPEIRA) -->
+                    <article class="card-jogo">
+
+                        <div class="icone-jogo">🐰</div>
+
+                        <h3>Caça ao Coelho</h3>
+
+                        <p>
+                            Acerte os coelhos nos buracos antes que o tempo acabe
+                            para ganhar moedas.
+                        </p>
+
+                        <button id="abrirToupeira">
+                            Jogar
+                        </button>
+
+                    </article>
+
+                    <!-- JOGO DA VELHA 3DS -->
+                    <article class="card-jogo">
+
+                        <div class="icone-jogo">#</div>
+
+                        <h3>Jogo da Velha</h3>
+
+                        <p>
+                            Desafie o bot do 3DS e ganhe moedas a cada vitória
+                            ou empate.
+                        </p>
+
+                        <button id="abrirVelha">
+                            Jogar
+                        </button>
+
+                    </article>
+
+                </div>
+
+                <div class="assinatura">
+                    Feito de memórias, risadas e amizade.
+                </div>
+
+            </section>
+
+            <!-- ÁREA DOS JOGOS -->
+            <section id="areaJogo" class="area-jogo">
+
+                <button id="voltarJogos" class="botao-voltar">
+                    ← Voltar aos jogos
+                </button>
+
+                <div id="conteudoJogo"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

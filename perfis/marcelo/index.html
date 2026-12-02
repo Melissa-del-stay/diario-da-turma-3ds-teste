@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marcelo's Geek Universe - Álbum Pessoal Ultra-Moderno</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: '#0f172a',
+                            accent: '#3b82f6',
+                            cyan: '#06b6d4',
+                            purple: '#8b5cf6',
+                            red: '#ef4444',
+                            gold: '#f59e0b',
+                            orange: '#f97316'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        display: ['"Outfit"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .neon-glow-blue {
+            box-shadow: 0 0 40px -5px rgba(59, 130, 246, 0.5);
+        }
+
+        .neon-glow-red {
+            box-shadow: 0 0 40px -5px rgba(239, 68, 68, 0.5);
+        }
+
+        .neon-glow-gold {
+            box-shadow: 0 0 40px -5px rgba(245, 158, 11, 0.5);
+        }
+
+        .neon-glow-purple {
+            box-shadow: 0 0 40px -5px rgba(139, 92, 246, 0.5);
+        }
+
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease, box-shadow 0.25s ease;
+        }
+
+        .slide-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-panel.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .show-all .slide-panel {
+            display: flex !important;
+            opacity: 1 !important;
+            transform: none !important;
+            margin-bottom: 2.5rem;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+
+            #particle-canvas,
+            .toolbar,
+            .controls,
+            .progress-container,
+            .filter-tabs {
+                display: none !important;
+            }
+
+            .slide-panel {
+                display: flex !important;
+                opacity: 1 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                page-break-after: always;
+                min-height: 95vh;
+                margin-bottom: 0 !important;
+            }
+
+            .glass-panel {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-between p-4 sm:p-6 lg:p-8 relative">
+
+    <!-- Interactive Particle Background Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Top Action Toolbar -->
+    <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-4 z-20 mb-4">
+        <div class="flex items-center gap-3">
+            <a href="../../perfis.html" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-blue-300 border border-white/10 transition">← Perfis</a>
+            <div
+                class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-purple-600 flex items-center justify-center font-display font-black text-xl text-white shadow-lg neon-glow-blue">
+                M
+            </div>
+            <div>
+                <h1 class="font-display font-bold text-lg tracking-tight text-white">O Meu Universo Geek</h1>
+                <p class="text-xs text-blue-400 font-medium">Álbum Pessoal • Edição Imersiva 2026</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button id="audioToggleBtn" onclick="toggleAudio()"
+                class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 font-semibold text-xs transition flex items-center gap-2 shadow-md">
+                <span id="audioIcon">🔇</span> <span id="audioText">Som: Desligado</span>
+            </button>
+            <button onclick="toggleFullscreen()"
+                class="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 font-semibold text-xs transition flex items-center gap-2 shadow-md">
+                🖥️ <span class="hidden sm:inline">Tela Cheia</span>
+            </button>
+            <button id="toggleViewBtn" onclick="toggleViewMode()"
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-xs transition shadow-lg shadow-blue-600/35">
+                Ver Álbum Completo
+            </button>
+            <button onclick="window.print()"
+                class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-display font-bold text-xs transition">
+                PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter Category Tabs -->
+    <div class="w-full max-w-5xl flex items-center justify-center gap-2 filter-tabs z-20 mb-3 overflow-x-auto py-1">
+        <button onclick="filterCategory('all')" id="tab-all"
+            class="px-4 py-2 rounded-xl bg-blue-600 text-white font-display font-bold text-xs transition shadow-md whitespace-nowrap">⚡
+            Todos os Universos</button>
+        <button onclick="filterCategory('games')" id="tab-games"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-display font-bold text-xs transition whitespace-nowrap border border-slate-700">🎮
+            Videogames</button>
+        <button onclick="filterCategory('movies')" id="tab-movies"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-display font-bold text-xs transition whitespace-nowrap border border-slate-700">🎬
+            Cinema (Marvel & DC)</button>
+        <button onclick="filterCategory('anime')" id="tab-anime"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-display font-bold text-xs transition whitespace-nowrap border border-slate-700">🍥
+            Animes</button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full max-w-5xl progress-container z-20 mb-3">
+        <div class="flex justify-between text-xs text-slate-400 font-semibold mb-1.5 px-1">
+            <span id="slideIndicatorTitle">Capa: O Universo de Marcelo</span>
+            <span id="slideCounterText">Slide 1 de 6</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800/90 rounded-full overflow-hidden p-0.5 border border-slate-700/50">
+            <div id="progressBar"
+                class="h-full bg-gradient-to-r from-blue-600 via-cyan-400 to-purple-600 rounded-full transition-all duration-500 ease-out"
+                style="width: 16.66%;"></div>
+        </div>
+    </div>
+
+    <!-- Main Album Presentation Container -->
+    <main class="w-full max-w-5xl flex-1 flex flex-col justify-center z-10 my-2" id="albumContainer">
+
+        <!-- SLIDE 1: CAPA -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] active neon-glow-blue border-l-8 border-l-blue-600"
+            data-category="all">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-blue-600/15 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+                class="absolute -left-20 -bottom-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <div class="space-y-4 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 font-display font-bold text-xs uppercase tracking-wider">
+                    ⭐ Portfólio & Álbum Pessoal 2026
+                </span>
+                <h2
+                    class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-none">
+                    O Meu <br /><span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">Universo
+                        Geek</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed pt-2">
+                    Um álbum interativo definitivo dedicado às minhas maiores paixões nos videogames, nos cinemas e nos
+                    animes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8 z-10">
+                <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-blue-400">God of War</div>
+                    <div class="text-xs text-slate-400 mt-1">Ação & Mitologia</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-red-400">Spider-Man</div>
+                    <div class="text-xs text-slate-400 mt-1">Marvel Games</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-amber-400">Dragon Ball</div>
+                    <div class="text-xs text-slate-400 mt-1">Saiyajins & Lutas</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl text-center">
+                    <div class="text-2xl font-display font-black text-orange-400">Naruto</div>
+                    <div class="text-xs text-slate-400 mt-1">Universo Ninja</div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-800/80 pt-6 z-10">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center font-display font-bold text-white justify-center shadow">
+                        M</div>
+                    <div>
+                        <div class="font-display font-bold text-white text-sm">Marcelo Augusto</div>
+                        <div class="text-xs text-slate-400">3 DS • 18 Anos</div>
+                    </div>
+                </div>
+                <div
+                    class="text-xs font-mono text-slate-400 bg-slate-900/90 px-3.5 py-1.5 rounded-lg border border-slate-800">
+                    Página 01 / 06
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SLIDE 2: MEUS JOGOS FAVORITOS -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] border-l-8 border-l-cyan-500"
+            data-category="games">
+            <div class="space-y-3 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-display font-bold text-xs uppercase tracking-wider">
+                    🎮 Seção 01 • Videogames
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    Ação Sem Fim nos Controles
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Explorar mundos detalhados e dominar combates intensos são minhas atividades favoritas no videogame.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 z-10">
+                <div
+                    class="tilt-card bg-slate-900/90 border border-slate-800 hover:border-red-500/50 p-6 rounded-2xl group transition duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-2xl">🪓</span>
+                        <span
+                            class="text-xs font-mono text-red-400 bg-red-500/10 px-2.5 py-1 rounded-md border border-red-500/20">God
+                            of War</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-red-400 transition">Kratos &
+                        Atreus</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Combates brutais e emocionantes na mitologia nórdica, com uma história profunda de pai e filho.
+                    </p>
+                </div>
+
+                <div
+                    class="tilt-card bg-slate-900/90 border border-slate-800 hover:border-blue-500/50 p-6 rounded-2xl group transition duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-2xl">🕷️</span>
+                        <span
+                            class="text-xs font-mono text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md border border-blue-500/20">Spider-Man</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-blue-400 transition">Marvel's
+                        Spider-Man</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        A liberdade incrível de se balançar pelos prédios de Nova York com trajes irados e ação
+                        dinâmica.
+                    </p>
+                </div>
+
+                <div
+                    class="tilt-card bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 p-6 rounded-2xl group transition duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-2xl">🐉</span>
+                        <span
+                            class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20">Dragon
+                            Ball</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-400 transition">Kakarot
+                        & FighterZ</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Reviver as lutas mais épicas do Goku e soltar Kamehamehas em combates cheios de energia.
+                    </p>
+                </div>
+
+                <div
+                    class="tilt-card bg-slate-900/90 border border-slate-800 hover:border-orange-500/50 p-6 rounded-2xl group transition duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-2xl">🍥</span>
+                        <span
+                            class="text-xs font-mono text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-md border border-orange-500/20">Naruto
+                            Storm</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white group-hover:text-orange-400 transition">Jutsus
+                        & Batalhas Ninja</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Modo história cinematográfico que reconta os melhores arcos da Vila da Folha com combates
+                        espetaculares.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center justify-between border-t border-slate-800/80 pt-4 z-10 text-xs text-slate-400">
+                <span>🎮 Jogos & Aventura</span>
+                <span class="font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">Página 02 / 06</span>
+            </div>
+        </section>
+
+
+        <!-- SLIDE 3: FILMES MARVEL & DC -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] border-l-8 border-l-red-600"
+            data-category="movies">
+            <div class="space-y-3 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-500/15 border border-red-400/30 text-red-300 font-display font-bold text-xs uppercase tracking-wider">
+                    🎬 Seção 02 • Cinema & Super-Heróis
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    As Lendas das Telonas
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Os universos cinematográficos de super-heróis trazem a grandiosidade e a emoção que eu mais amo
+                    assistir no cinema.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6 z-10">
+                <div
+                    class="bg-gradient-to-br from-red-950/60 to-slate-900 border border-red-900/40 p-7 rounded-2xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-red-600/10 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center text-2xl">
+                            🛡️</div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">Universo Marvel (MCU)</h3>
+                            <p class="text-xs text-red-300">Vingadores & Heróis Conectados</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-center gap-2">✦ Grandes crossovers dos Vingadores</li>
+                        <li class="flex items-center gap-2">✦ Cenas de ação épica e ritmo eletrizante</li>
+                        <li class="flex items-center gap-2">✦ Histórias marcantes que se conectam por anos</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-blue-950/60 to-slate-900 border border-blue-900/40 p-7 rounded-2xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-blue-600/10 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-2xl">
+                            🦇</div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">Universo DC</h3>
+                            <p class="text-xs text-blue-300">Batman, Superman & Liga da Justiça</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-center gap-2">✦ Personagens icônicos e sombrios</li>
+                        <li class="flex items-center gap-2">✦ Lutas grandiosas e visuais marcantes</li>
+                        <li class="flex items-center gap-2">✦ Trilha sonora e atmosfera inconfundíveis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center justify-between border-t border-slate-800/80 pt-4 z-10 text-xs text-slate-400">
+                <span>🎬 Filmes & Ação</span>
+                <span class="font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">Página 03 / 06</span>
+            </div>
+        </section>
+
+
+        <!-- SLIDE 4: O MUNDO DOS ANIMES -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] border-l-8 border-l-amber-500"
+            data-category="anime">
+            <div class="space-y-3 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-display font-bold text-xs uppercase tracking-wider">
+                    🍥 Seção 03 • Animação Japonesa
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    A Força dos Animes
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Dragon Ball e Naruto moldaram meu gosto por histórias épicas de superação, treinamento duro e
+                    amizade verdadeira.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6 z-10">
+                <div class="bg-gradient-to-br from-amber-950/50 to-slate-900 border border-amber-950 p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">⚡</span>
+                        <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-3 py-1 rounded-md">Dragon
+                            Ball</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Super Saiyajin & Torneios</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        As transformações lendárias, os treinamentos rigorosos e a busca constante do Goku por superar
+                        seus próprios limites contra vilões cósmicos.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-950/50 to-slate-900 border border-orange-950 p-6 rounded-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🔥</span>
+                        <span
+                            class="text-xs font-mono text-orange-400 bg-orange-500/10 px-3 py-1 rounded-md">Naruto</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">O Caminho Ninja</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        O sonho de se tornar Hokage, técnicas secretas incríveis (Jutsus), a rivalidade marcante com o
+                        Sasuke e laços que vencem qualquer obstáculo.
+                    </p>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center justify-between border-t border-slate-800/80 pt-4 z-10 text-xs text-slate-400">
+                <span>🍥 Animes Legendários</span>
+                <span class="font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">Página 04 / 06</span>
+            </div>
+        </section>
+
+
+        <!-- SLIDE 5: MEU RITMO E ESTILO -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] border-l-8 border-l-purple-600"
+            data-category="all">
+            <div class="space-y-3 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 font-display font-bold text-xs uppercase tracking-wider">
+                    🏠 Meu Dia a Dia • Personalidade
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    Tranquilo & Caseiro
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Quando não estou imerso em jogos ou assistindo aos meus animes e filmes favoritos, curto aproveitar
+                    o conforto de casa.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6 z-10">
+                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🏠</div>
+                    <div class="font-display font-bold text-lg text-white">Ficar em Casa</div>
+                    <p class="text-xs text-slate-400 mt-2">Paz no meu cantinho, longe da agitação e com total liberdade.
+                    </p>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🎮</div>
+                    <div class="font-display font-bold text-lg text-white">Jogar sem Pressa</div>
+                    <p class="text-xs text-slate-400 mt-2">Aproveitar boas campanhas e zerar meus jogos favoritos no meu
+                        ritmo.</p>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-6 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">😴</div>
+                    <div class="font-display font-bold text-lg text-white">Dormir & Recarregar</div>
+                    <p class="text-xs text-slate-400 mt-2">Um sono reparador para acordar com 100% de energia para o dia
+                        seguinte.</p>
+                </div>
+            </div>
+
+            <div
+                class="flex items-center justify-between border-t border-slate-800/80 pt-4 z-10 text-xs text-slate-400">
+                <span>🏠 Rotina & Hobbies</span>
+                <span class="font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">Página 05 / 06</span>
+            </div>
+        </section>
+
+
+        <!-- SLIDE 6: FICHA TÉCNICA DO FÃ -->
+        <section
+            class="slide-panel glass-panel rounded-3xl p-8 sm:p-12 lg:p-16 flex-col justify-between relative overflow-hidden min-h-[580px] sm:min-h-[620px] border-l-8 border-l-cyan-400"
+            data-category="all">
+            <div class="space-y-3 z-10">
+                <span
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-display font-bold text-xs uppercase tracking-wider">
+                    📋 Resumo • Ficha de Fã
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+                    Meu Perfil Geek
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                    Um resumo rápido de tudo o que define o meu universo de entretenimento em 2026.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 z-10">
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Nome</div>
+                    <div class="font-display font-bold text-white text-lg">Marcelo Augusto</div>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Turma & Idade</div>
+                    <div class="font-display font-bold text-white text-lg">3 DS • 18 Anos</div>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Estilo Favorito</div>
+                    <div class="font-display font-bold text-white text-lg">Ação & Heróis</div>
+                </div>
+                <div class="bg-slate-900/90 border border-slate-800 p-5 rounded-2xl">
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Universo Top</div>
+                    <div class="font-display font-bold text-white text-lg">DBZ, Naruto & Marvel</div>
+                </div>
+            </div>
+
+            <div
+                class="bg-gradient-to-r from-blue-900/40 via-purple-900/40 to-cyan-900/40 p-6 rounded-2xl border border-blue-500/20 text-center z-10">
+                <div class="font-display font-bold text-white text-lg mb-1">Obrigado por explorar o meu álbum!</div>
+                <p class="text-xs text-slate-300">Criado com HTML, Tailwind CSS e JavaScript puro para máxima
+                    performance e interatividade.</p>
+            </div>
+
+            <div
+                class="flex items-center justify-between border-t border-slate-800/80 pt-4 z-10 text-xs text-slate-400">
+                <span>⭐ Fim da Apresentação</span>
+                <span class="font-mono bg-slate-900 px-3 py-1 rounded-lg border border-slate-800">Página 06 / 06</span>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Navigation Controls Footer -->
+    <footer class="w-full max-w-5xl flex items-center justify-between gap-4 controls z-20 mt-4">
+        <button id="prevBtn" onclick="changeSlide(-1)"
+            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 border border-slate-700 shadow">
+            ← Anterior
+        </button>
+
+        <div id="dotsContainer" class="flex items-center gap-2">
+            <!-- Generated via JS -->
+        </div>
+
+        <button id="nextBtn" onclick="changeSlide(1)"
+            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-display font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-lg shadow-blue-600/40">
+            Próximo →
+        </button>
+    </footer>
+
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentSlide = 0;
+        let showAllMode = false;
+        let soundEnabled = false;
+        let audioCtx = null;
+        let activeCategory = 'all';
+
+        const slides = document.querySelectorAll('.slide-panel');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounterText = document.getElementById('slideCounterText');
+        const slideIndicatorTitle = document.getElementById('slideIndicatorTitle');
+        const albumContainer = document.getElementById('albumContainer');
+        const controlsFooter = document.querySelector('footer.controls');
+
+        const slideTitles = [
+            "Capa: O Meu Universo Geek",
+            "Jogos: God of War, Spider-Man, Dragon Ball e Naruto",
+            "Cinema: Filmes da Marvel MCU e DC",
+            "Animes: Dragon Ball e Naruto",
+            "Rotina: Ficar em Casa, Jogar e Dormir",
+            "Resumo: Minha Ficha de Fã"
+        ];
+
+        function playBeep(frequency = 440, type = 'sine', duration = 0.08) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = frequency;
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.warn("Audio error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            const text = document.getElementById('audioText');
+            const icon = document.getElementById('audioIcon');
+            if (soundEnabled) {
+                text.textContent = "Som: Ligado";
+                icon.textContent = "🔊";
+                playBeep(587.33, 'triangle', 0.15);
+            } else {
+                text.textContent = "Som: Desligado";
+                icon.textContent = "🔇";
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.warn("Fullscreen error:", err);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            ['all', 'games', 'movies', 'anime'].forEach(c => {
+                const btn = document.getElementById(`tab-${c}`);
+                if (c === cat) {
+                    btn.className = 'px-4 py-2 rounded-xl bg-blue-600 text-white font-display font-bold text-xs transition shadow-md whitespace-nowrap';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-display font-bold text-xs transition whitespace-nowrap border border-slate-700';
+                }
+            });
+            playBeep(480, 'sine', 0.08);
+        }
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-blue-500 w-8' : 'bg-slate-700 hover:bg-slate-600'}`;
+            dot.setAttribute('aria-label', `Ir para slide ${idx + 1}`);
+            dot.onclick = () => {
+                if (!showAllMode) {
+                    goToSlide(idx);
+                    playBeep(523.25, 'sine', 0.08);
+                }
+            };
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = dotsContainer.querySelectorAll('button');
+
+        function updateUI() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.className = 'w-8 h-2.5 rounded-full bg-blue-500 transition-all duration-300 shadow-md shadow-blue-500/50';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-600 transition-all duration-300';
+                }
+            });
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+
+            const percent = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = percent + '%';
+            slideCounterText.textContent = `Slide ${currentSlide + 1} de ${slides.length}`;
+            slideIndicatorTitle.textContent = slideTitles[currentSlide];
+        }
+
+        function changeSlide(step) {
+            if (showAllMode) return;
+            const newIndex = currentSlide + step;
+            if (newIndex >= 0 && newIndex < slides.length) {
+                currentSlide = newIndex;
+                updateUI();
+                playBeep(392.00, 'sine', 0.08);
+            }
+        }
+
+        function goToSlide(index) {
+            if (showAllMode) return;
+            if (index >= 0 && index < slides.length) {
+                currentSlide = index;
+                updateUI();
+            }
+        }
+
+        function toggleViewMode() {
+            showAllMode = !showAllMode;
+            const btn = document.getElementById('toggleViewBtn');
+            if (showAllMode) {
+                albumContainer.classList.add('show-all');
+                controlsFooter.style.display = 'none';
+                document.querySelector('.progress-container').style.display = 'none';
+                document.querySelector('.filter-tabs').style.display = 'none';
+                btn.textContent = "Modo Apresentação";
+                btn.classList.replace('bg-blue-600', 'bg-purple-600');
+                playBeep(659.25, 'triangle', 0.12);
+            } else {
+                albumContainer.classList.remove('show-all');
+                controlsFooter.style.display = 'flex';
+                document.querySelector('.progress-container').style.display = 'block';
+                document.querySelector('.filter-tabs').style.display = 'flex';
+                btn.textContent = "Ver Álbum Completo";
+                btn.classList.replace('purple-600', 'blue-600');
+                updateUI();
+                playBeep(440.00, 'triangle', 0.12);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (showAllMode) return;
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                changeSlide(-1);
+            }
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        document.addEventListener('touchend', e => {
+            if (showAllMode) return;
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 60) {
+                changeSlide(1);
+            } else if (touchEndX - touchStartX > 60) {
+                changeSlide(-1);
+            }
+        }, { passive: true });
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const dx = (x - xc) / xc;
+                const dy = (y - yc) / yc;
+                card.style.transform = `perspective(800px) rotateY(${dx * 6}deg) rotateX(${-dy * 6}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+            });
+        });
+
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        const numberOfParticles = 45;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.35;
+                this.speedY = (Math.random() - 0.5) * 0.35;
+                this.opacity = Math.random() * 0.6 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.y < 0) this.y = canvas.height;
+                if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(59, 130, 246, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        updateUI();
+    </script>
+</body>
+
+</html>

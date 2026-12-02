@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana • Meu Álbum</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<a href="../../perfis.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(15,15,25,0.85);color:#fff;border:1px solid rgba(255,255,255,0.28);text-decoration:none;font:600 13px/1 sans-serif;backdrop-filter:blur(6px);">← Voltar aos Perfis</a>
+
+<!-- Abertura: passe de backstage noturno com a bonequinha -->
+<div class="abertura" id="abertura">
+  <div class="passe-card">
+    <span class="passe-fita"></span>
+
+    <div class="bonequinha-box">
+      <img id="bonequinhaImg" src="esperando.png" alt="Bonequinha com a mão no queixo">
+    </div>
+
+    <p class="passe-titulo">ANA ARQUIVO PESSOAL</p>
+    <p class="passe-frase" id="passeFrase">Som no fone, madrugada acesa e estrada na mente.</p>
+
+    <button type="button" class="btn-acessar" id="btnAcessar">Entrar no álbum</button>
+  </div>
+</div>
+
+<div class="estrelas" id="estrelas"></div>
+
+<!-- Cometas rasgando o céu no fundo -->
+<div class="camada-ceu" aria-hidden="true">
+  <div class="cometa cometa-1"></div>
+  <div class="cometa cometa-2"></div>
+  <div class="cometa cometa-3"></div>
+</div>
+
+<!-- 12 adesivos espalhados pela página inteira (rolam junto com o site) -->
+<div class="camada-adesivos" id="camadaAdesivos" aria-hidden="true">
+  <div class="adesivo-item ad-1">
+    <span class="fita-adesiva fita-esq"></span>
+    <img src="nine-nine.png" alt="">
+  </div>
+  <div class="adesivo-item ad-2">
+    <img src="play.png" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="adesivo-item ad-3">
+    <img src="celular.png" alt="">
+  </div>
+  <div class="adesivo-item ad-4">
+    <span class="fita-adesiva fita-centro"></span>
+    <img src="rosa.png" alt="">
+  </div>
+  <div class="adesivo-item ad-5">
+    <img src="ondas.png" alt="">
+  </div>
+  <div class="adesivo-item ad-6">
+    <span class="fita-adesiva fita-dir"></span>
+    <img src="musica.png" alt="">
+  </div>
+  <div class="adesivo-item ad-7">
+    <img src="notas.png" alt="">
+  </div>
+  <div class="adesivo-item ad-8">
+    <span class="fita-adesiva fita-esq"></span>
+    <img src="moto.png" alt="">
+  </div>
+  <div class="adesivo-item ad-9">
+    <img src="fone.png" alt="">
+  </div>
+  <div class="adesivo-item ad-10">
+    <span class="fita-adesiva fita-centro"></span>
+    <img src="Desenho.png" alt="">
+  </div>
+  <div class="adesivo-item ad-11">
+    <span class="fita-adesiva fita-esq"></span>
+    <img src="vorazes.png" alt="">
+  </div>
+  <div class="adesivo-item ad-12">
+    <span class="fita-adesiva fita-dir"></span>
+    <img src="monsters.png" alt="">
+  </div>
+</div>
+
+<header class="topo-assimetrico">
+  <div class="topo-linha">
+   
+  </div>
+  <h1 data-key="titulo" class="ed">Meu <span>Álbum</span></h1>
+  <p class="sub ed" data-key="subtitulo">um pouco sobre mim</p>
+</header>
+
+<main class="mural-assimetrico">
+
+  <!-- LINHA SUPERIOR: Coluna principal (Sobre) + Coluna lateral (Cor & Hobbies) -->
+  <div class="topo-mural">
+    <section class="card-sobre">
+      <div class="fita"></div>
+      <span class="tag-secao"></span>
+      <h2>Sobre <em>mim</em></h2>
+      <p class="ed" data-key="sobre" style="font-size:1.08rem">
+        Oi! Eu sou a Ana. Sou uma garota curiosa,determinada,reflexiva,introvertida,sincera e espontânea. Amo motos,esportes de luta,adrenalina e carros. Gosto de músicas,amo energetico,noites,filmes/séries de ação/comedia/anos 2000,doces e poesias. Tenho meu jeito,minhas manias e meus sonhos. Sou uma mistura de intensidade,diversão e personalidade,sempre buscando descobrir mais sobre mim mesma.
+      </p>
+    </section>
+
+    <aside class="coluna-lateral">
+      <section class="card-cor">
+        <span class="tag-secao"></span>
+        <h2>Cor <em>favorita</em></h2>
+        <div class="cor-box">
+          <div class="swatch" id="swatch"></div>
+          <div>
+            <div class="cor-nome ed" data-key="corNome">Azul noturno</div>
+            <input type="color" id="corPicker" value="#1e3a8a" title="Escolher cor">
+          </div>
+        </div>
+      </section>
+
+      <section class="card-hobbies">
+        <span class="tag-secao"></span>
+        <h2>Hobbies <em>favoritos</em></h2>
+        <div class="chips" id="hobbies"></div>
+        <button class="add" id="addHobby">+ adicionar hobby</button>
+      </section>
+    </aside>
+  </div>
+
+  <!-- FAIXA DE MÚSICAS / ARTISTAS -->
+  <section class="faixa-musicas">
+    <div class="fita"></div>
+    <span class="tag-secao"></span>
+    <h2>Artistas <em>favoritas</em></h2>
+    <ol class="songs" id="songs"></ol>
+    <button class="add" id="addSong">+ adicionar música</button>
+  </section>
+
+  <!-- MURAL DE POLAROIDS (FOTOS E VÍDEOS) -->
+  <section class="mural-polaroids">
+    <div class="cabecalho-faixa">
+      <div>
+        <span class="tag-secao"></span>
+        <h2>Minhas <em>polaroids</em></h2>
+      </div>
+      <button class="add" id="addPola">+ adicionar polaroid</button>
+    </div>
+    <div class="polas" id="polas"></div>
+  </section>
+
+  <!-- FAIXA DE FILMES E SÉRIES (CARTAZETES / ROLOS) -->
+  <section class="faixa-filmes">
+    <div class="cabecalho-faixa">
+      <div>
+        <span class="tag-secao"></span>
+        <h2>Filmes e <em>Séries Favoritos</em></h2>
+      </div>
+      <button class="add" id="addFilmeSerieFoto">+ adicionar filme ou série</button>
+    </div>
+    <div class="filmes-grid" id="filmesSeriesFotos"></div>
+  </section>
+
+</main>
+
+<footer></footer>
+
+<!-- Visualizador de foto ou vídeo ao clicar (fora do modo editar) -->
+<div class="pola-modal" id="polaModal" aria-hidden="true">
+  <div class="pola-modal-box">
+    <button type="button" class="pola-modal-close" id="polaModalClose" title="Fechar">✕</button>
+    <img id="polaModalImg" src="" alt="">
+    <video id="polaModalVid" controls autoplay loop playsinline style="display:none;"></video>
+    <p class="pola-modal-legenda" id="polaModalLeg"></p>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validStickers(stickers) {
+      return stickers is list
+        && stickers.size() <= 15
+        && stickers.toSet().hasOnly([
+          'comum1',
+          'comum2',
+          'comum3',
+          'comum4',
+          'comum5',
+          'comum6',
+          'comum7',
+          'comum8',
+          'comum9',
+          'rara1',
+          'rara2',
+          'rara3',
+          'super rara1',
+          'super rara2',
+          'super rara3'
+        ]);
+    }
+
+    function validCoinChange(before, after) {
+      let difference = after - before;
+      return difference == 0
+        || difference == 1
+        || difference == -1
+        || difference == 5
+        || difference == 8
+        || difference == 20
+        || (difference >= 2 && difference <= 30 && difference % 2 == 0)
+        || difference == -10
+        || difference == -20
+        || difference == -35;
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'createdAt',
+          'coins',
+          'stickers',
+          'progressVersion'
+        ])
+        && request.resource.data.uid == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email
+        && (
+          !('progressVersion' in request.resource.data)
+          || (
+            request.resource.data.progressVersion == 1
+            && request.resource.data.coins is int
+            && request.resource.data.coins >= 0
+            && request.resource.data.stickers is list
+            && validStickers(request.resource.data.stickers)
+          )
+        )
+        && (
+          'progressVersion' in request.resource.data
+          || (
+            !('coins' in request.resource.data)
+            && !('stickers' in request.resource.data)
+          )
+        );
+
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'createdAt',
+          'coins',
+          'stickers',
+          'progressVersion'
+        ])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'coins',
+          'stickers',
+          'progressVersion'
+        ])
+        && request.resource.data.coins is int
+        && request.resource.data.coins >= 0
+        && request.resource.data.stickers is list
+        && validStickers(request.resource.data.stickers)
+        && request.resource.data.progressVersion == 1
+        && (
+          !('progressVersion' in resource.data)
+          || validCoinChange(
+            resource.data.coins,
+            request.resource.data.coins
+          )
+        )
+        && (
+          !('progressVersion' in resource.data)
+          || request.resource.data.stickers.toSet().hasAll(
+            resource.data.stickers.toSet()
+          )
+        )
+        && (
+          !('progressVersion' in resource.data)
+          || request.resource.data.stickers == resource.data.stickers
+          || (
+            request.resource.data.stickers.size()
+              <= resource.data.stickers.size() + 3
+            && (
+              request.resource.data.coins == resource.data.coins - 10
+              || request.resource.data.coins == resource.data.coins - 20
+              || request.resource.data.coins == resource.data.coins - 35
+            )
+          )
+        );
+    }
+  }
+}

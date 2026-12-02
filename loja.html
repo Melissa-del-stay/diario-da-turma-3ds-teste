@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lojinha de Figurinhas | Nosso Diário 3DS</title>
+
+    <link rel="stylesheet" href="loja.css">
+    <script type="module" src="loja.js"></script>
+</head>
+
+<body>
+
+    <main class="livro-figurinhas">
+
+        <nav class="menu-postits">
+            <a href="Diario.html">Início</a>
+            <a href="Historia.html">História</a>
+            <a href="Fotos.html">Fotos</a>
+            <a href="loja.html" class="ativo">Loja</a>
+            <a href="jogo.html">Jogos</a>
+            <a href="Figurinhas.html">Álbum</a>
+            <a href="perfis.html">Perfis</a>
+        </nav>
+
+        <section class="livro">
+
+            <header class="cabecalho">
+                <span class="etiqueta">NOSSO DIÁRIO • TURMA 3DS</span>
+
+                <h1>Lojinha de Figurinhas</h1>
+
+                <p>
+                    Escolha seu pacotinho e descubra suas surpresas!
+                </p>
+            </header>
+
+            <section class="saldo-moedas">
+                <span>Suas moedas</span>
+
+                <strong>
+                    🪙 <span id="saldoLoja">0</span>
+                </strong>
+            </section>
+
+            <p id="mensagemProgresso" class="mensagem-progresso" role="status" aria-live="polite"></p>
+
+            <section class="grade-pacotes">
+
+                <article class="pacote pacote-comum">
+                    <div class="imagem-pacote">✦</div>
+                    <h2>Pacotinho Comum</h2>
+                    <p>Uma surpresa para começar sua coleção!</p>
+                    <strong class="preco">🪙 10 moedas</strong>
+                    <button class="botao-comprar" data-pacote="comum">
+                        Comprar
+                    </button>
+                </article>
+
+                <article class="pacote pacote-raro">
+                    <div class="imagem-pacote">✧</div>
+                    <h2>Pacotinho Raro</h2>
+                    <p>Uma chance maior de encontrar raridades!</p>
+                    <strong class="preco">🪙 20 moedas</strong>
+                    <button class="botao-comprar" data-pacote="raro">
+                        Comprar
+                    </button>
+                </article>
+
+                <article class="pacote pacote-super">
+                    <div class="imagem-pacote">★</div>
+                    <h2>Pacotinho Super Raro</h2>
+                    <p>Surpresas especiais esperam por você!</p>
+                    <strong class="preco">🪙 35 moedas</strong>
+                    <button class="botao-comprar" data-pacote="super">
+                        Comprar
+                    </button>
+                </article>
+
+            </section>
+
+            <footer class="rodape">
+                <p>Boa sorte na sua coleção! ♥</p>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- RESULTADO DO PACOTINHO -->
+    <div id="modalPacote" class="modal-pacote" aria-hidden="true">
+        <div class="conteudo-modal">
+
+            <button id="fecharPacote" class="fechar-modal" aria-label="Fechar">
+                ×
+            </button>
+
+            <h2>Seu pacotinho!</h2>
+            <p class="mensagem-pacote">
+                Veja quais figurinhas você encontrou.
+            </p>
+
+            <div id="resultadoFigurinhas" class="resultado-figurinhas"></div>
+
+            <button id="confirmarResultado" class="botao-fechar-resultado">
+                Continuar
+            </button>
+
+        </div>
+    </div>
+
+</body>
+</html>

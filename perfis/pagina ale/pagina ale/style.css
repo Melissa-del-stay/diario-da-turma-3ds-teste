@@ -1,0 +1,358 @@
+:root {
+  --preto: #0c0c0e;
+  --preto2: #17141a;
+  --branco: #f7f3f2;
+  --vinho: #7a1426;
+  --vinho-claro: #a52038;
+  --cor-fav: #7a1426;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--preto);
+  color: var(--branco);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(122,20,38,.35), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba(122,20,38,.25), transparent 40%);
+
+  background-attachment: fixed;
+}
+
+header {
+  text-align: center;
+  padding: 64px 20px 24px;
+}
+
+header h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  letter-spacing: .04em;
+  font-weight: 400;
+}
+
+header h1 span {
+  color: var(--vinho-claro);
+  font-style: italic;
+}
+
+header p.sub {
+  opacity: .7;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-size: .75rem;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 20px 70px;
+}
+
+section {
+  margin: 40px 0;
+  padding: 32px;
+  border: 1px solid rgba(247,243,242,.12);
+  background: linear-gradient(160deg, var(--preto2), var(--preto));
+  border-radius: 4px;
+  position: relative;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--vinho);
+}
+
+h2 {
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  letter-spacing: .06em;
+}
+
+h2 em {
+  color: var(--vinho-claro);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* TEXTOS EDITÁVEIS */
+
+.ed,
+.songs .t,
+.chip span,
+.legenda {
+  cursor: text;
+}
+
+[contenteditable="true"]:focus {
+  outline: 1px dashed var(--vinho-claro);
+  outline-offset: 3px;
+}
+
+/* MÚSICAS */
+
+ol.songs {
+  list-style: none;
+  counter-reset: s;
+}
+
+ol.songs li {
+  counter-increment: s;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(247,243,242,.1);
+}
+
+ol.songs li::before {
+  content: counter(s, decimal-leading-zero);
+  color: var(--vinho-claro);
+  font-size: .85rem;
+  min-width: 24px;
+}
+
+ol.songs li span.t {
+  flex: 1;
+}
+
+.x,
+.rm {
+  background: none;
+  border: none;
+  color: var(--vinho-claro);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.x {
+  font-size: 1.1rem;
+}
+
+.add {
+  display: inline-block;
+  margin-top: 12px;
+  background: transparent;
+  color: var(--branco);
+  border: 1px solid var(--vinho-claro);
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s;
+}
+
+.add:hover {
+  background: var(--vinho);
+}
+
+/* COR FAVORITA */
+
+.cor-box {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--cor-fav);
+  border: 3px solid var(--branco);
+  box-shadow: 0 0 30px var(--cor-fav);
+}
+
+#corPicker {
+  display: inline-block;
+  width: 60px;
+  height: 36px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.cor-nome {
+  font-size: 1.4rem;
+  font-style: italic;
+}
+
+/* HOBBIES */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--vinho-claro);
+  background: rgba(122,20,38,.25);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* POLAROIDS */
+
+.polas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.polaroide {
+  background: var(--branco);
+  padding: 10px 10px 16px;
+  border-radius: 2px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.4);
+  transform: rotate(-1deg);
+  transition: transform .3s ease;
+  text-align: center;
+}
+
+.polaroide:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.polaroide:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.polaroide img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-radius: 1px;
+}
+
+.polaroide p {
+  color: var(--preto);
+  font-size: .95rem;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.foto {
+  cursor: pointer;
+  min-height: 100px;
+}
+
+.foto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.rm {
+  color: var(--vinho);
+  margin-top: 8px;
+  font-size: .8rem;
+}
+
+/* QR CODE */
+
+.qr-wrap {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#qrcode {
+  background: var(--branco);
+  padding: 14px;
+  display: inline-block;
+  border: 4px solid var(--vinho);
+}
+
+#qrcode img,
+#qrcode canvas {
+  display: block;
+}
+
+.qr-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qr-input input {
+  background: var(--preto);
+  color: var(--branco);
+  border: 1px solid var(--vinho-claro);
+  padding: 8px 12px;
+  min-width: 260px;
+  font-family: inherit;
+}
+
+.qr-input label {
+  font-size: .8rem;
+  opacity: .7;
+}
+
+/* RODAPÉ */
+
+footer {
+  text-align: center;
+  opacity: .5;
+  font-size: .8rem;
+  padding: 20px;
+}
+
+/* CELULAR */
+
+@media(max-width: 720px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 480px) {
+  section {
+    padding: 22px;
+  }
+
+  .polas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .polaroide img,
+  .foto img {
+    height: 145px;
+  }
+
+  .qr-input input {
+    min-width: 0;
+    width: 100%;
+  }
+}

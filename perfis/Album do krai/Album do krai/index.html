@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="description" content="Um álbum pessoal para guardar seus gostos, ideias e pequenas histórias.">
+    <title>Álbum do Mauzin7</title>
+    <link rel="icon" type="image/png" href="Imagens/M.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Meu álbum, início">
+        <img src="./Imagens/Mauzin7.png" alt="Logo de Mauzin7">
+      </a>
+      <nav class="top-navigation" aria-label="Navegação principal">
+        <a class="top-link" href="../../../perfis.html">← Voltar aos Perfis</a>
+        <a class="top-link" href="https://www.instagram.com/mauricin.xz_/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram @mauricin.xz_ em uma nova aba">Instagram ↗</a>
+        <a class="top-link" href="./aim-trainer.html">Aim Trainer <span aria-hidden="true">↗</span></a>
+        <a class="top-link" href="#sobre">sobre mim <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span id="hero-label">ÁLBUM PESSOAL</span></p>
+          <h1 id="page-title"><span id="hero-title">O que eu gosto.</span><br><em id="hero-subtitle">O que me define.</em></h1>
+          <p class="hero-description" id="hero-description">Um lugar para organizar seus favoritos e contar um pouco sobre você.</p>
+          <a class="text-link" href="#album">explorar meu álbum <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Espaços para imagens">
+          <div class="hero-image-slot" id="hero-image-one">IMAGEM 1</div>
+          <div class="hero-image-slot" id="hero-image-two">IMAGEM 2</div>
+        </div>
+      </section>
+
+      <section class="about section-wrap" id="sobre" aria-labelledby="about-title">
+        <div class="section-kicker"><span>01</span><span class="kicker-line"></span><span>sobre mim</span></div>
+        <div class="about-content">
+          <div>
+            <h2 id="about-title">Oi, eu sou <span id="profile-name">Seu nome</span><span class="accent-dot">.</span></h2>
+            <p class="about-copy" id="profile-bio">Edite este perfil para contar um pouco sobre você e seus interesses.</p>
+          </div>
+          <div class="about-tags" aria-label="Meus interesses">
+            <span class="about-tag">Música</span>
+            <span class="about-tag">Games</span>
+            <span class="about-tag">Tecnologia</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="album section-wrap" id="album" aria-labelledby="album-title">
+        <div class="album-heading">
+          <div>
+            <div class="section-kicker"><span>02</span><span class="kicker-line"></span><span>meus favoritos</span></div>
+            <h2 id="album-title">Meu álbum</h2>
+            <p class="album-intro" id="album-intro">Músicas, games e tecnologia que eu curto.</p>
+          </div>
+        </div>
+
+        <div id="album-catalog">
+          <div class="filter-row" id="category-filters" role="group" aria-label="Filtrar fotos por categoria"></div>
+          <div class="album-grid" id="album-grid"></div>
+          <p class="empty-note" id="empty-category" hidden>Não há fotos nesta categoria.</p>
+        </div>
+
+        <section class="sub-album-view" id="sub-album-view" aria-labelledby="sub-album-title" hidden>
+          <button class="button button-outline back-to-albums" id="back-to-albums" type="button">← voltar às categorias</button>
+          <div class="section-kicker"><span>03</span><span class="kicker-line"></span><span id="sub-album-category"></span></div>
+          <h3 class="sub-album-title" id="sub-album-title"></h3>
+          <p class="sub-album-description" id="sub-album-description"></p>
+          <div class="sub-album-grid" id="sub-album-grid"></div>
+          <section class="sub-album-videos" id="sub-album-videos" aria-labelledby="sub-album-videos-title" hidden>
+            <h4 class="sub-album-videos-title" id="sub-album-videos-title">Vídeos</h4>
+            <div class="sub-album-video-grid" id="sub-album-video-grid"></div>
+          </section>
+          <p class="empty-note" id="sub-album-empty" hidden></p>
+        </section>
+      </section>
+
+      <section class="closing-note" aria-label="Mensagem final">
+        <p>Isso é só um pouco dessa desgraça que chamo de vida.</p>
+        <span class="closing-caption">Álbum Pessoal</span>
+      </section>
+    </main>
+
+    <dialog class="image-viewer" id="image-viewer" aria-label="Imagem em tela cheia">
+      <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="Fechar imagem">×</button>
+      <img id="image-viewer-image" alt="">
+    </dialog>
+
+    <footer class="footer">
+      <span>Todos os direitos reservados &copy; 2026.</span>
+      <a href="#page-title">voltar ao topo ↑</a>
+    </footer>
+
+  </body>
+</html>

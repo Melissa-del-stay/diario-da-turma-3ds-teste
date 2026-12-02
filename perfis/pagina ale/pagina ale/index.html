@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Álbum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../../../perfis.html" style="position:fixed;top:14px;left:14px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(122,20,38,0.92);color:#fff;border:1px solid rgba(255,255,255,0.3);text-decoration:none;font:600 13px/1 sans-serif;backdrop-filter:blur(6px);">← Voltar aos Perfis</a>
+
+<header>
+  <h1 data-key="titulo" class="ed">Meu <span>Álbum</span></h1>
+  <p class="sub ed" data-key="subtitulo">um pouco sobre mim</p>
+</header>
+
+<main>
+
+  <!-- SOBRE MIM -->
+  <section>
+    <h2>Sobre <em>mim</em></h2>
+    <p class="ed" data-key="sobre" style="font-size:1.1rem">
+      Oi me chamo alê. Sou uma pessoa que está sempre buscando aprender, crescer e melhorar. Tenho minhas qualidades, meus defeitos, meus sonhos e desafios, assim como todo mundo. Procuro dar o meu melhor em tudo o que faço, aprender com meus erros e nunca desistir dos meus objetivos. Valorizo as pessoas que estão ao meu lado, gosto de viver novas experiências e acredito que cada dia é uma oportunidade de me tornar uma pessoa melhor. Ainda tenho muito a aprender e conquistar, mas tenho orgulho da pessoa que sou e de quem estou me tornando, gosto de kpop principalmente o grupo coreano BTS, gosto de jogar roblox com amigos e irmãos, gosto de passear e por ai vai.
+    </p>
+  </section>
+
+  <div class="grid2">
+
+    <!-- MÚSICAS -->
+    <section style="margin:0">
+      <h2>Músicas <em>favoritas</em></h2>
+      <ol class="songs" id="songs"></ol>
+      <button class="add" id="addSong">+ adicionar música</button>
+    </section>
+
+    <div class="coluna">
+
+      <!-- COR -->
+      <section style="margin:0">
+        <h2>Cor <em>favorita</em></h2>
+
+        <div class="cor-box">
+          <div class="swatch" id="swatch"></div>
+
+          <div>
+            <div class="cor-nome ed" data-key="corNome">
+              Vermelho vinho cereja
+            </div>
+
+            <input type="color" id="corPicker" value="#7a1426">
+          </div>
+        </div>
+      </section>
+
+      <!-- HOBBIES -->
+      <section style="margin:0">
+        <h2>Hobbies <em>favoritos</em></h2>
+        <div class="chips" id="hobbies"></div>
+        <button class="add" id="addHobby">+ adicionar hobby</button>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- POLAROIDS -->
+  <section>
+    <h2>Minhas <em>polaroids</em></h2>
+
+    <div class="polas" id="polas"></div>
+
+    <button class="add" id="addPola">
+      + adicionar polaroid
+    </button>
+  </section>
+
+  <!-- QR CODE -->
+  <section>
+    <h2>QR <em>Code</em></h2>
+
+    <div class="qr-wrap">
+      <div id="qrcode"></div>
+
+      <div class="qr-input">
+        <label>Link ou texto do QR Code:</label>
+        <input type="text" id="qrInput" placeholder="https://...">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>com carinho, Alê</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

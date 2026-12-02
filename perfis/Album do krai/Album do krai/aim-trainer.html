@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1118">
+    <meta name="description" content="Teste sua mira neste minigame de Aim Trainer.">
+    <title>Aim Trainer — Meu álbum pessoal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./aim-trainer.css">
+    <script src="./aim-trainer.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html">← voltar ao álbum</a>
+      <span class="top-label">MINIGAME · AIM TRAINER</span>
+    </header>
+
+    <main class="game-page">
+      <section class="game-intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> TREINO DE MIRA</p>
+        <h1 id="page-title">Acerte o <span>alvo.</span></h1>
+        <p class="description">Clique em quantos alvos conseguir antes que o tempo acabe. Cuidado para não errar!</p>
+      </section>
+
+      <section class="game-panel" aria-label="Aim Trainer">
+        <div class="game-toolbar">
+          <div class="stats" aria-label="Estatísticas da partida">
+            <div class="stat"><span class="stat-label">TEMPO</span><strong id="timer">30</strong></div>
+            <div class="stat"><span class="stat-label">PONTOS</span><strong id="score">0</strong></div>
+            <div class="stat"><span class="stat-label">PRECISÃO</span><strong id="accuracy">—</strong></div>
+            <div class="stat"><span class="stat-label">RECORDE</span><strong id="best-score">0</strong></div>
+          </div>
+          <button class="start-button" id="start-button" type="button">Começar</button>
+        </div>
+
+        <div class="game-area" id="game-area" aria-label="Área de jogo">
+          <p class="game-message" id="game-message" aria-live="polite">Aperte começar para jogar.</p>
+          <button class="target" id="target" type="button" aria-label="Alvo" hidden>
+            <span class="target-ring target-ring-outer"></span>
+            <span class="target-ring target-ring-middle"></span>
+            <span class="target-center"></span>
+          </button>
+        </div>
+        <p class="game-hint">O tempo começa ao apertar <strong>Começar</strong>. Cada clique fora do alvo conta como erro.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Um minigame do álbum pessoal.</span>
+      <a href="./index.html">voltar ao álbum ↑</a>
+    </footer>
+  </body>
+</html>
