@@ -1341,3 +1341,214 @@ body {
         flex: 1;
     }
 }
+
+/* ========================================
+   SALDO NA CAPA & NOVOS JOGOS
+======================================== */
+
+.moedas-capa {
+    margin: 0 auto 14px;
+    padding: 7px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(189, 150, 83, 0.75);
+    border-radius: 999px;
+    color: #743044;
+    font-size: 14px;
+}
+
+.btn-arcade {
+    padding: 10px 22px;
+    color: #f1e4c8;
+    background: #743044;
+    border: 1px solid #bd9653;
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.btn-arcade:hover {
+    background: #8b4056;
+    transform: translateY(-1px);
+}
+
+/* CAÇA AO COELHO (TOUPEIRA) */
+
+.toupeira-jogo,
+.velha-jogo {
+    width: min(100%, 560px);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.cabecalho-toupeira,
+.cabecalho-velha {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.cabecalho-toupeira h2,
+.cabecalho-velha h2 {
+    color: #743044;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.toupeira-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #edf7e8;
+    border: 1px solid #8bcf62;
+    border-radius: 12px;
+    color: #34402f;
+    font-size: 14px;
+}
+
+.toupeira-tabuleiro {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(rgba(139, 207, 98, 0.85), rgba(139, 207, 98, 0.85)), url("./jogos/toupeira/grama.jpg") center/cover;
+    border-radius: 18px;
+    border: 3px solid #5c963e;
+}
+
+.buraco {
+    height: 96px;
+    background: #513522;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 0 8px 8px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.toupeira {
+    width: 72px;
+    height: 72px;
+    background: #986044;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+}
+
+.toupeira::before {
+    content: "";
+    display: block;
+    width: 90%;
+    height: 90%;
+    background-image: url("./jogos/toupeira/coelho.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.toupeira.acertado::before {
+    background-image: url("./jogos/toupeira/coelho-acertado.png");
+}
+
+.toupeira-msg,
+.velha-status {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(189, 150, 83, 0.7);
+    border-radius: 10px;
+    color: #542431;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* JOGO DA VELHA */
+
+.velha-placar {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(189, 150, 83, 0.65);
+    border-radius: 10px;
+    color: #542431;
+    font-size: 14px;
+}
+
+.velha-tabuleiro {
+    width: min(100%, 300px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.velha-casa {
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px solid #bd9653;
+    border-radius: 12px;
+    font-size: 38px;
+    font-weight: bold;
+    color: #743044;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+}
+
+.velha-casa:hover:not(:disabled) {
+    background: #fff;
+    transform: scale(1.03);
+}
+
+.velha-casa.o {
+    color: #2f5d62;
+}
+
+.velha-casa.vencedora {
+    background: #f4df91;
+    border-color: #743044;
+}
+
+@media (max-width: 600px) {
+    .lista-jogos {
+        grid-template-columns: 1fr;
+    }
+
+    .buraco {
+        height: 76px;
+    }
+
+    .toupeira {
+        width: 58px;
+        height: 58px;
+    }
+
+    .velha-casa {
+        font-size: 30px;
+    }
+}

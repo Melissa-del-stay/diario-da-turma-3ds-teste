@@ -17,6 +17,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const botaoCacaPalavras = document.getElementById("abrirCacaPalavras");
     const botaoQuiz = document.getElementById("abrirQuiz");
     const botaoMemoria = document.getElementById("abrirMemoria");
+    const botaoToupeira = document.getElementById("abrirToupeira");
+    const botaoVelha = document.getElementById("abrirVelha");
     const botaoVoltar = document.getElementById("voltarJogos");
 
     // ========================================
@@ -24,18 +26,32 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ========================================
 
     const chaveTentativasQuiz = "diario3ds_quiz_tentativas_v2";
+    const chaveMoedasLocal = "diario3ds_moedas";
     const mensagemProgresso = document.getElementById("mensagemProgresso");
 
     const limiteTentativasQuiz = 2;
     const recompensaCacaPalavras = 8;
     const moedasPorAcertoQuiz = 1;
-    const penalidadeErroQuiz = 1;
     let saldoAtual = 0;
+    let modoVisitante = false;
     let recompensaCacaConcedida = false;
+    let aoSairDoJogo = null;
 
-    botaoCacaPalavras.disabled = true;
-    botaoQuiz.disabled = true;
-    botaoMemoria.disabled = true;
+    const botoesJogos = [
+        botaoCacaPalavras,
+        botaoQuiz,
+        botaoMemoria,
+        botaoToupeira,
+        botaoVelha
+    ].filter(Boolean);
+
+    function definirBotoesJogos(habilitado) {
+        botoesJogos.forEach((btn) => {
+            btn.disabled = !habilitado;
+        });
+    }
+
+    definirBotoesJogos(false);
     mensagemProgresso.textContent = "Carregando seu progresso...";
 
     function consultarMoedas() {
@@ -47,45 +63,53 @@ document.addEventListener("DOMContentLoaded", async () => {
             throw new RangeError("A alteração de moedas precisa ser um inteiro diferente de zero.");
         }
 
+        if (modoVisitante) {
+            saldoAtual = Math.max(0, saldoAtual + quantidade);
+            localStorage.setItem(chaveMoedasLocal, String(saldoAtual));
+            atualizarSaldo();
+            return saldoAtual;
+        }
+
         saldoAtual = await alterarMoedasNaNuvem(quantidade);
         atualizarSaldo();
         return saldoAtual;
     }
 
     function atualizarSaldo() {
+        const valor = consultarMoedas();
         const saldo = document.getElementById("saldoMoedas");
+        const saldoCapa = document.getElementById("saldoMoedasCapa");
 
-        if (saldo) {
-            saldo.textContent = consultarMoedas();
-        }
+        if (saldo) saldo.textContent = valor;
+        if (saldoCapa) saldoCapa.textContent = valor;
     }
 
     try {
         const progresso = await carregarProgresso();
         saldoAtual = progresso.moedas;
         mensagemProgresso.textContent = "";
-        botaoCacaPalavras.disabled = false;
-        botaoQuiz.disabled = false;
-        botaoMemoria.disabled = false;
+        definirBotoesJogos(true);
     } catch (error) {
-        console.error("Não foi possível carregar o progresso do jogo.", error);
-
         if (error.code === "progress/not-authenticated") {
+            modoVisitante = true;
+            const localSalvo = Number(localStorage.getItem(chaveMoedasLocal) || 0);
+            saldoAtual = Number.isSafeInteger(localSalvo) && localSalvo >= 0 ? localSalvo : 0;
             mensagemProgresso.textContent =
-                "Entre na sua conta para jogar e salvar seu progresso. ";
+                "Modo visitante: moedas salvas neste navegador. ";
             const linkLogin = document.createElement("a");
             linkLogin.href = "./Capa.html";
-            linkLogin.textContent = "Ir para o login";
+            linkLogin.textContent = "Entrar para salvar na nuvem";
             mensagemProgresso.appendChild(linkLogin);
+            definirBotoesJogos(true);
+        } else {
+            console.error("Não foi possível carregar o progresso do jogo.", error);
+            mensagemProgresso.textContent = mensagemErroProgresso(error);
+            definirBotoesJogos(false);
             return;
         }
-
-        mensagemProgresso.textContent = mensagemErroProgresso(error);
-        botaoCacaPalavras.disabled = true;
-        botaoQuiz.disabled = true;
-        botaoMemoria.disabled = true;
-        return;
     }
+
+    atualizarSaldo();
 
     function consultarTentativasQuiz() {
         return Number(localStorage.getItem(chaveTentativasQuiz)) || 0;
@@ -104,29 +128,38 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ========================================
 
     function abrirJogo(nome) {
+        if (typeof aoSairDoJogo === "function") {
+            aoSairDoJogo();
+            aoSairDoJogo = null;
+        }
 
         capaJogos.style.display = "none";
         areaJogo.classList.add("aberta");
 
         if (nome === "caca-palavras") {
             mostrarCacaPalavras();
-        }
-
-        if (nome === "quiz") {
+        } else if (nome === "quiz") {
             mostrarQuiz();
-        }
-
-        if (nome === "memoria") {
+        } else if (nome === "memoria") {
             mostrarMemoria();
+        } else if (nome === "toupeira") {
+            mostrarToupeira();
+        } else if (nome === "velha") {
+            mostrarVelha();
         }
     }
 
     function voltarParaJogos() {
+        if (typeof aoSairDoJogo === "function") {
+            aoSairDoJogo();
+            aoSairDoJogo = null;
+        }
 
         areaJogo.classList.remove("aberta");
         capaJogos.style.display = "flex";
 
         conteudoJogo.innerHTML = "";
+        atualizarSaldo();
     }
 
     // ========================================
@@ -745,41 +778,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     function mostrarQuiz() {
 
         const tentativasAnteriores = consultarTentativasQuiz();
-
-        if (tentativasAnteriores >= limiteTentativasQuiz) {
-
-            conteudoJogo.innerHTML = `
-                <div class="resultado-quiz">
-
-                    <span class="etiqueta-resultado">LIMITE ATINGIDO</span>
-
-                    <div class="icone-resultado">🔒</div>
-
-                    <h2>Você já utilizou suas duas partidas!</h2>
-
-                    <p class="mensagem-resultado">
-                        Você já utilizou suas duas partidas do Quiz da Turma.
-                        Não é possível receber mais moedas por esse jogo.
-                    </p>
-
-                    <p>
-                        Que tal experimentar o caça-palavras?
-                    </p>
-
-                    <button type="button" id="voltarJogosQuiz">
-                        Voltar aos jogos
-                    </button>
-
-                </div>
-            `;
-
-            document.getElementById("voltarJogosQuiz")
-                .addEventListener("click", voltarParaJogos);
-
-            return;
-        }
-
-        const numeroTentativa = registrarTentativaQuiz();
+        const valendoMoedas = tentativasAnteriores < limiteTentativasQuiz;
+        const numeroTentativa = valendoMoedas ? registrarTentativaQuiz() : tentativasAnteriores;
 
         const perguntasQuiz = [
             {
@@ -1068,34 +1068,29 @@ document.addEventListener("DOMContentLoaded", async () => {
             if (alternativaEscolhida.correta) {
 
                 pontuacao += 10;
-                try {
-                    await adicionarMoedas(moedasPorAcertoQuiz);
+                if (valendoMoedas) {
+                    try {
+                        await adicionarMoedas(moedasPorAcertoQuiz);
+                        feedback.textContent =
+                            "Muito bem! Você acertou! +10 pontos e +1 moeda 🪙";
+                        feedback.className = "feedback-quiz acertou";
+                    } catch (error) {
+                        console.error("Não foi possível salvar a moeda do quiz.", error);
+                        feedback.textContent =
+                            `Você acertou (+10 pontos), mas a moeda não foi salva: ${mensagemErroProgresso(error)}`;
+                        feedback.className = "feedback-quiz errou";
+                    }
+                } else {
                     feedback.textContent =
-                        "Muito bem! Você acertou! +10 pontos e +1 moeda 🪙";
+                        "Muito bem! Você acertou! +10 pontos (modo treino)";
                     feedback.className = "feedback-quiz acertou";
-                } catch (error) {
-                    console.error("Não foi possível salvar a moeda do quiz.", error);
-                    feedback.textContent =
-                        `Você acertou (+10 pontos), mas a moeda não foi salva: ${mensagemErroProgresso(error)}`;
-                    feedback.className = "feedback-quiz errou";
                 }
 
             } else {
 
-                const tinhaMoeda = consultarMoedas() > 0;
-
-                try {
-                    await adicionarMoedas(-penalidadeErroQuiz);
-                    feedback.textContent = tinhaMoeda
-                        ? "Não foi dessa vez! Você perdeu 1 moeda. A resposta correta está destacada."
-                        : "Não foi dessa vez! Você está sem moedas para perder. A resposta correta está destacada.";
-                    feedback.className = "feedback-quiz errou";
-                } catch (error) {
-                    console.error("Não foi possível atualizar as moedas do quiz.", error);
-                    feedback.textContent =
-                        `Resposta registrada, mas o saldo não foi atualizado: ${mensagemErroProgresso(error)}`;
-                    feedback.className = "feedback-quiz errou";
-                }
+                feedback.textContent =
+                    "Não foi dessa vez! A resposta correta está destacada.";
+                feedback.className = "feedback-quiz errou";
             }
 
             const botaoProxima = document.getElementById("proximaPergunta");
@@ -1488,6 +1483,310 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // ========================================
+    // CAÇA AO COELHO (JOGO DA TOUPEIRA)
+    // ========================================
+
+    function mostrarToupeira() {
+        let pontos = 0;
+        let recorde = Number(localStorage.getItem("recordeCoelho")) || 0;
+        let tempo = 45;
+        let vidas = 3;
+        let jogoAtivo = false;
+        let intervaloToupeira = null;
+        let intervaloTempo = null;
+        let timeoutProximo = null;
+
+        conteudoJogo.innerHTML = `
+            <div class="toupeira-jogo">
+                <header class="cabecalho-toupeira">
+                    <div>
+                        <span class="etiqueta">ARCADE 3DS</span>
+                        <h2>🐰 Caça ao Coelho</h2>
+                    </div>
+                    <div class="moedas-jogo">
+                        🪙 Moedas: <strong id="saldoMoedas">${consultarMoedas()}</strong>
+                    </div>
+                </header>
+
+                <div class="toupeira-info">
+                    <p>Pontos: <strong id="pontosCoelho">0</strong></p>
+                    <p>Recorde: <strong id="recordeCoelho">${recorde}</strong></p>
+                    <p>Tempo: <strong id="tempoCoelho">${tempo}</strong>s</p>
+                    <p>Vidas: <strong id="vidasCoelho">❤️❤️❤️</strong></p>
+                </div>
+
+                <button type="button" id="botaoComecarCoelho" class="btn-arcade">Começar</button>
+
+                <div class="toupeira-tabuleiro" id="tabuleiroCoelho">
+                    ${Array.from({ length: 9 }, (_, i) => `<div class="buraco" data-id="${i}"></div>`).join("")}
+                </div>
+
+                <p id="mensagemCoelho" class="toupeira-msg">Clique em Começar! A cada 3 acertos você ganha +1 moeda (máx. 8 por partida).</p>
+            </div>
+        `;
+
+        const buracos = conteudoJogo.querySelectorAll(".buraco");
+        const botaoComecar = document.getElementById("botaoComecarCoelho");
+        const pontosEl = document.getElementById("pontosCoelho");
+        const recordeEl = document.getElementById("recordeCoelho");
+        const tempoEl = document.getElementById("tempoCoelho");
+        const vidasEl = document.getElementById("vidasCoelho");
+        const msgEl = document.getElementById("mensagemCoelho");
+
+        function limparTimers() {
+            jogoAtivo = false;
+            clearInterval(intervaloToupeira);
+            clearInterval(intervaloTempo);
+            clearTimeout(timeoutProximo);
+        }
+
+        aoSairDoJogo = limparTimers;
+
+        function atualizarVidas() {
+            vidasEl.textContent = vidas > 0 ? "❤️".repeat(vidas) : "💔";
+        }
+
+        function aparecerCoelho() {
+            if (!jogoAtivo) return;
+            buracos.forEach((b) => { b.innerHTML = ""; });
+            const escolhido = buracos[Math.floor(Math.random() * buracos.length)];
+            const coelho = document.createElement("div");
+            coelho.className = "toupeira";
+
+            coelho.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (!jogoAtivo) return;
+
+                pontos++;
+                pontosEl.textContent = pontos;
+                coelho.classList.add("acertado");
+                coelho.style.pointerEvents = "none";
+
+                clearTimeout(timeoutProximo);
+                timeoutProximo = setTimeout(() => {
+                    if (jogoAtivo) aparecerCoelho();
+                }, 260);
+            });
+
+            escolhido.appendChild(coelho);
+        }
+
+        async function finalizarPartida() {
+            limparTimers();
+            buracos.forEach((b) => { b.innerHTML = ""; });
+
+            let novoRecorde = false;
+            if (pontos > recorde) {
+                recorde = pontos;
+                localStorage.setItem("recordeCoelho", String(recorde));
+                recordeEl.textContent = recorde;
+                novoRecorde = true;
+            }
+
+            const moedasGanhas = Math.min(8, Math.floor(pontos / 3));
+            let textoMoedas = "Faça pelo menos 3 pontos para ganhar moedas!";
+
+            if (moedasGanhas > 0) {
+                try {
+                    await adicionarMoedas(moedasGanhas);
+                    textoMoedas = `Você ganhou +${moedasGanhas} moeda(s)! 🪙`;
+                } catch (error) {
+                    textoMoedas = `Pontuação salva, mas não foi possível salvar as moedas: ${mensagemErroProgresso(error)}`;
+                }
+            }
+
+            msgEl.innerHTML = `
+                ${novoRecorde ? "🏆 <strong>Novo recorde!</strong><br>" : "🎮 <strong>Fim de jogo!</strong><br>"}
+                ⭐ Pontuação: ${pontos} • ${textoMoedas}
+            `;
+            botaoComecar.textContent = "Jogar novamente";
+        }
+
+        botaoComecar.addEventListener("click", () => {
+            limparTimers();
+            pontos = 0;
+            tempo = 45;
+            vidas = 3;
+            jogoAtivo = true;
+
+            pontosEl.textContent = pontos;
+            tempoEl.textContent = tempo;
+            atualizarVidas();
+            msgEl.textContent = "Acerte os coelhos e evite clicar nos buracos vazios!";
+
+            aparecerCoelho();
+            intervaloToupeira = setInterval(aparecerCoelho, 1300);
+            intervaloTempo = setInterval(() => {
+                tempo--;
+                tempoEl.textContent = tempo;
+                if (tempo <= 0) finalizarPartida();
+            }, 1000);
+        });
+
+        buracos.forEach((buraco) => {
+            buraco.addEventListener("click", () => {
+                if (!jogoAtivo) return;
+                if (!buraco.querySelector(".toupeira")) {
+                    vidas--;
+                    atualizarVidas();
+                    msgEl.textContent = "Ops! Buraco vazio (-1 vida).";
+                    if (vidas <= 0) finalizarPartida();
+                }
+            });
+        });
+    }
+
+    // ========================================
+    // JOGO DA VELHA 3DS
+    // ========================================
+
+    function mostrarVelha() {
+        let tabuleiro = Array(9).fill("");
+        let jogoAtivo = true;
+        let placarVoce = 0;
+        let placarBot = 0;
+        let placarEmpates = 0;
+        const combinacoes = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        conteudoJogo.innerHTML = `
+            <div class="velha-jogo">
+                <header class="cabecalho-velha">
+                    <div>
+                        <span class="etiqueta">DESAFIO 3DS</span>
+                        <h2># Jogo da Velha</h2>
+                    </div>
+                    <div class="moedas-jogo">
+                        🪙 Moedas: <strong id="saldoMoedas">${consultarMoedas()}</strong>
+                    </div>
+                </header>
+
+                <div class="velha-placar">
+                    <span>Você (X): <strong id="placarVoce">0</strong></span>
+                    <span>Empates: <strong id="placarEmpate">0</strong></span>
+                    <span>Bot 3DS (O): <strong id="placarBot">0</strong></span>
+                </div>
+
+                <div class="velha-tabuleiro" id="velhaTabuleiro">
+                    ${Array.from({ length: 9 }, (_, i) => `<button type="button" class="velha-casa" data-idx="${i}" aria-label="Casa ${i + 1}"></button>`).join("")}
+                </div>
+
+                <p id="velhaStatus" class="velha-status">Sua vez! Vitória vale +3 moedas e empate +1 moeda.</p>
+
+                <button type="button" id="reiniciarVelha" class="btn-arcade">↻ Nova partida</button>
+            </div>
+        `;
+
+        const casas = conteudoJogo.querySelectorAll(".velha-casa");
+        const statusEl = document.getElementById("velhaStatus");
+        const placarVoceEl = document.getElementById("placarVoce");
+        const placarBotEl = document.getElementById("placarBot");
+        const placarEmpateEl = document.getElementById("placarEmpate");
+
+        function checarVencedor(estado) {
+            for (const [a, b, c] of combinacoes) {
+                if (estado[a] && estado[a] === estado[b] && estado[a] === estado[c]) {
+                    return { vencedor: estado[a], linha: [a, b, c] };
+                }
+            }
+            if (estado.every((v) => v !== "")) return { vencedor: "E", linha: [] };
+            return null;
+        }
+
+        function escolherJogadaBot() {
+            const livres = tabuleiro.map((v, i) => (v === "" ? i : -1)).filter((i) => i !== -1);
+            if (livres.length === 0) return -1;
+
+            // Tenta vencer ou bloquear com 80% de chance (para ficar divertido e vencível)
+            if (Math.random() < 0.8) {
+                for (const simbolo of ["O", "X"]) {
+                    for (const idx of livres) {
+                        const copia = [...tabuleiro];
+                        copia[idx] = simbolo;
+                        if (checarVencedor(copia)?.vencedor === simbolo) return idx;
+                    }
+                }
+            }
+            if (tabuleiro[4] === "" && Math.random() < 0.6) return 4;
+            return livres[Math.floor(Math.random() * livres.length)];
+        }
+
+        async function encerrar(resultado) {
+            jogoAtivo = false;
+            resultado.linha.forEach((i) => casas[i].classList.add("vencedora"));
+
+            if (resultado.vencedor === "X") {
+                placarVoce++;
+                placarVoceEl.textContent = placarVoce;
+                try {
+                    await adicionarMoedas(3);
+                    statusEl.textContent = "🎉 Você venceu! +3 moedas 🪙";
+                } catch (error) {
+                    statusEl.textContent = `Você venceu! (${mensagemErroProgresso(error)})`;
+                }
+            } else if (resultado.vencedor === "O") {
+                placarBot++;
+                placarBotEl.textContent = placarBot;
+                statusEl.textContent = "🤖 O Bot 3DS venceu desta vez! Tente novamente.";
+            } else {
+                placarEmpates++;
+                placarEmpateEl.textContent = placarEmpates;
+                try {
+                    await adicionarMoedas(1);
+                    statusEl.textContent = "🤝 Empate! +1 moeda 🪙";
+                } catch (error) {
+                    statusEl.textContent = `Empate! (${mensagemErroProgresso(error)})`;
+                }
+            }
+        }
+
+        casas.forEach((casa) => {
+            casa.addEventListener("click", async () => {
+                const idx = Number(casa.dataset.idx);
+                if (!jogoAtivo || tabuleiro[idx] !== "") return;
+
+                tabuleiro[idx] = "X";
+                casa.textContent = "X";
+                casa.classList.add("x");
+
+                let res = checarVencedor(tabuleiro);
+                if (res) { await encerrar(res); return; }
+
+                jogoAtivo = false;
+                statusEl.textContent = "Bot 3DS pensando...";
+                setTimeout(async () => {
+                    const jogadaBot = escolherJogadaBot();
+                    if (jogadaBot !== -1) {
+                        tabuleiro[jogadaBot] = "O";
+                        casas[jogadaBot].textContent = "O";
+                        casas[jogadaBot].classList.add("o");
+                    }
+                    res = checarVencedor(tabuleiro);
+                    if (res) {
+                        await encerrar(res);
+                    } else {
+                        jogoAtivo = true;
+                        statusEl.textContent = "Sua vez!";
+                    }
+                }, 320);
+            });
+        });
+
+        document.getElementById("reiniciarVelha").addEventListener("click", () => {
+            tabuleiro = Array(9).fill("");
+            jogoAtivo = true;
+            casas.forEach((c) => {
+                c.textContent = "";
+                c.className = "velha-casa";
+            });
+            statusEl.textContent = "Sua vez! Vitória vale +3 moedas e empate +1 moeda.";
+        });
+    }
+
+    // ========================================
     // LIGAÇÃO DOS BOTÕES
     // ========================================
 
@@ -1509,6 +1808,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         botaoMemoria.addEventListener("click", () => {
             abrirJogo("memoria");
+        });
+    }
+
+    if (botaoToupeira) {
+
+        botaoToupeira.addEventListener("click", () => {
+            abrirJogo("toupeira");
+        });
+    }
+
+    if (botaoVelha) {
+
+        botaoVelha.addEventListener("click", () => {
+            abrirJogo("velha");
         });
     }
 
